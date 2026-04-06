@@ -609,7 +609,7 @@
     <div class="info-banner">
       <code>dependencyRules</code> are evaluated on every field change in real-time. They control visibility, enabled/disabled state, required state, field values, and option lists. Each rule has a <code>if</code> condition, a <code>then</code> set of actions (condition true), and an optional <code>else</code> (condition false).
     </div>
-    <div class="code-wrap">
+    <!-- <div class="code-wrap">
       <button class="copy-btn" id="copy-deprules" onclick="copyBlock('deprules-pre','copy-deprules')">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
       </button>
@@ -640,7 +640,7 @@
     { <span class="key">"type"</span>: <span class="str">"clearValue"</span>,    <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>] }
   ]
 }</pre>
-    </div>
+    </div> -->
 
     <div class="slabel">All available action types</div>
     <div class="action-group">
@@ -830,25 +830,262 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
       </button>
       <pre id="reg-pre" style="font-size:12px">{
+  <span class="cmt">// ══════════════════════════════════════════════════════
+  // PROPERTIES
+  // ══════════════════════════════════════════════════════</span>
   <span class="key">"properties"</span>: {
     <span class="key">"id"</span>: <span class="str">"RC_REGISTRY_MANAGER"</span>,
     <span class="key">"title"</span>: <span class="str">"Registry Manager"</span>,
-    <span class="key">"commandtype"</span>: <span class="str">"PowerShell"</span>
+    <span class="key">"description"</span>: <span class="str">"Create/Delete registry keys and Write/Delete registry values for HKLM and HKCU."</span>,
+    <span class="key">"commandtype"</span>: <span class="str">"PowerShell"</span>,
+    <span class="key">"identity"</span>: {
+      <span class="key">"publisher"</span>: <span class="str">"Promobi Technologies"</span>,
+      <span class="key">"version"</span>: <span class="str">"1.0"</span>
+    }
   },
+
+  <span class="cmt">// ══════════════════════════════════════════════════════
+  // FIELDS
+  // ══════════════════════════════════════════════════════</span>
   <span class="key">"fields"</span>: [
-    { <span class="key">"id"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"label"</span>: <span class="str">"Action"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>, <span class="str">"Write Value"</span>, <span class="str">"Delete Value"</span>], <span class="key">"isrequired"</span>: <span class="kw">true</span>, <span class="key">"isvisible"</span>: <span class="kw">true</span> },
-    { <span class="key">"id"</span>: <span class="str">"RCF_HIVE"</span>, <span class="key">"label"</span>: <span class="str">"Registry Hive"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"HKEY_LOCAL_MACHINE"</span>, <span class="str">"HKEY_CURRENT_USER"</span>], <span class="key">"isvisible"</span>: <span class="kw">false</span> },
-    { <span class="key">"id"</span>: <span class="str">"RCF_KEY_PATH"</span>, <span class="key">"label"</span>: <span class="str">"Registry Key Path"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> },
-    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_NAME"</span>, <span class="key">"label"</span>: <span class="str">"Value Name"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> },
-    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"label"</span>: <span class="str">"Value Type"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>], <span class="key">"isvisible"</span>: <span class="kw">false</span> },
-    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"label"</span>: <span class="str">"Value Data"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> }
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_ACTION"</span>,
+      <span class="key">"label"</span>: <span class="str">"Action"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Select the registry operation to perform."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"list"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>, <span class="str">"Write Value"</span>, <span class="str">"Delete Value"</span>],
+      <span class="key">"value"</span>: <span class="str">"Create Key"</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">true</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">true</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Action is required."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_HIVE"</span>,
+      <span class="key">"label"</span>: <span class="str">"Registry Hive"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Select the root registry hive."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"list"</span>: [<span class="str">"HKEY_LOCAL_MACHINE"</span>, <span class="str">"HKEY_CURRENT_USER"</span>],
+      <span class="key">"value"</span>: <span class="str">"HKEY_LOCAL_MACHINE"</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">true</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">true</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Registry hive is required."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_KEY_PATH"</span>,
+      <span class="key">"label"</span>: <span class="str">"Registry Key Path"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Path relative to the selected hive. Example: SOFTWARE\\MyCompany\\MyApp"</span>,
+      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. SOFTWARE\\MyCompany\\MyApp"</span>,
+      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">true</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">true</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Registry key path is required."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_OVERWRITE_KEY"</span>,
+      <span class="key">"label"</span>: <span class="str">"Overwrite Key If Exists"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"If checked, overwrites the key if it already exists. Applicable for 'Create Key' action only."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"checkbox"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"Boolean"</span>,
+      <span class="key">"value"</span>: <span class="kw">false</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_NAME"</span>,
+      <span class="key">"label"</span>: <span class="str">"Value Name"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Registry value name. Required for Write Value and Delete Value actions."</span>,
+      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. AppMode"</span>,
+      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value name is required for this action."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_TYPE"</span>,
+      <span class="key">"label"</span>: <span class="str">"Value Type"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Data type for the registry value. Required for Write Value action only."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"list"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>],
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value type is required for Write Value."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_DATA"</span>,
+      <span class="key">"label"</span>: <span class="str">"Value Data"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Data to write for the registry value. Required for Write Value action only."</span>,
+      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. 1"</span>,
+      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value data is required for Write Value."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_OVERWRITE_VALUE"</span>,
+      <span class="key">"label"</span>: <span class="str">"Overwrite Value If Exists"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"If checked, overwrites the value if it already exists. Applicable for 'Write Value' action only."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"checkbox"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"Boolean"</span>,
+      <span class="key">"value"</span>: <span class="kw">false</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_CREATE_KEY_IF_ABSENT"</span>,
+      <span class="key">"label"</span>: <span class="str">"Create Key If Not Present"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"If checked, creates the parent key if it does not exist. Applicable for 'Write Value' action only."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"checkbox"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"Boolean"</span>,
+      <span class="key">"value"</span>: <span class="kw">false</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_EXECUTION_CONTEXT"</span>,
+      <span class="key">"label"</span>: <span class="str">"Execution Context"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Select which user context to run the command under."</span>,
+      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"list"</span>: [<span class="str">"All Users"</span>, <span class="str">"Standard Users"</span>, <span class="str">"Administrators"</span>, <span class="str">"Specific User"</span>],
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">true</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Execution context is required."</span>
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"RCF_USERNAME"</span>,
+      <span class="key">"label"</span>: <span class="str">"Username"</span>,
+      <span class="key">"infotext"</span>: <span class="str">"Target username. Required only when Execution Context is 'Specific User'."</span>,
+      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. DOMAIN\\john.doe"</span>,
+      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
+      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
+      <span class="key">"value"</span>: <span class="str">""</span>,
+      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
+      <span class="key">"isvisible"</span>: <span class="kw">false</span>,
+      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
+      <span class="key">"emptyerrormsg"</span>: <span class="str">"Username is required for Specific User context."</span>
+    }
   ],
+
+  <span class="cmt">// ══════════════════════════════════════════════════════
+  // DEPENDENCY RULES
+  // ══════════════════════════════════════════════════════</span>
   <span class="key">"dependencyRules"</span>: [
-    { <span class="key">"id"</span>: <span class="str">"dr_reset_on_action_change"</span>, <span class="key">"priority"</span>: <span class="num">200</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"changed"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>] }] },
-    { <span class="key">"id"</span>: <span class="str">"dr_write_value_fields"</span>, <span class="key">"priority"</span>: <span class="num">120</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }], <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }] },
-    { <span class="key">"id"</span>: <span class="str">"dr_delete_value_fields"</span>, <span class="key">"priority"</span>: <span class="num">110</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Delete Value"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }], <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }] }
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_reset_on_action_change"</span>,
+      <span class="key">"priority"</span>: <span class="num">200</span>,
+      <span class="key">"description"</span>: <span class="str">"Clear all action-dependent fields whenever Action changes"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"changed"</span> }] },
+      <span class="key">"then"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_OVERWRITE_KEY"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_OVERWRITE_VALUE"</span>, <span class="str">"RCF_CREATE_KEY_IF_ABSENT"</span>] }
+      ]
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_create_key_fields"</span>,
+      <span class="key">"priority"</span>: <span class="num">150</span>,
+      <span class="key">"description"</span>: <span class="str">"Show Overwrite Key checkbox only for Create Key"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Create Key"</span> }] },
+      <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_OVERWRITE_KEY"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
+      <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_OVERWRITE_KEY"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_write_value_fields"</span>,
+      <span class="key">"priority"</span>: <span class="num">130</span>,
+      <span class="key">"description"</span>: <span class="str">"Show all value fields and Write Value checkboxes for Write Value"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> }] },
+      <span class="key">"then"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_OVERWRITE_VALUE"</span>, <span class="str">"RCF_CREATE_KEY_IF_ABSENT"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
+        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
+      ],
+      <span class="key">"else"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_OVERWRITE_VALUE"</span>, <span class="str">"RCF_CREATE_KEY_IF_ABSENT"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
+      ]
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_delete_value_fields"</span>,
+      <span class="key">"priority"</span>: <span class="num">120</span>,
+      <span class="key">"description"</span>: <span class="str">"Show Value Name only for Delete Value"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Delete Value"</span> }] },
+      <span class="key">"then"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
+        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
+      ],
+      <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_hive_execution_context"</span>,
+      <span class="key">"priority"</span>: <span class="num">110</span>,
+      <span class="key">"description"</span>: <span class="str">"Hide Execution Context and Username when HKLM is selected (system-wide hive, context is irrelevant)"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_HIVE"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"HKEY_LOCAL_MACHINE"</span> }] },
+      <span class="key">"then"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_EXECUTION_CONTEXT"</span>, <span class="str">"RCF_USERNAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
+      ],
+      <span class="key">"else"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_EXECUTION_CONTEXT"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
+        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_EXECUTION_CONTEXT"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
+      ]
+    },
+    {
+      <span class="key">"id"</span>: <span class="str">"dr_specific_user_username"</span>,
+      <span class="key">"priority"</span>: <span class="num">100</span>,
+      <span class="key">"description"</span>: <span class="str">"Show Username only when Execution Context is Specific User"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_EXECUTION_CONTEXT"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Specific User"</span> }] },
+      <span class="key">"then"</span>: [
+        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_USERNAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
+        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_USERNAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
+      ],
+      <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_USERNAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
+    }
   ],
-  <span class="key">"content"</span>: { <span class="key">"script"</span>: <span class="str">"&lt;base64-encoded-powershell-script&gt;"</span>, <span class="key">"encoding"</span>: <span class="str">"base64"</span> }
+
+  <span class="cmt">// ══════════════════════════════════════════════════════
+  // VALIDATION RULES
+  // ══════════════════════════════════════════════════════</span>
+  <span class="key">"validationRules"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="str">"vr_write_value_type_valid"</span>,
+      <span class="key">"description"</span>: <span class="str">"Value Type must be one of the supported registry data types"</span>,
+      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
+        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> },
+        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
+      ]},
+      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
+        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>] }
+      ]},
+      <span class="key">"message"</span>: <span class="str">"Value Type must be one of: String, DWord, QWord, ExpandString, MultiString, Binary."</span>,
+      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>]
+    }
+  ],
+
+  <span class="cmt">// ══════════════════════════════════════════════════════
+  // CONTENT
+  // ══════════════════════════════════════════════════════</span>
+  <span class="key">"content"</span>: {
+    <span class="key">"executionlevel"</span>: <span class="str">"-1"</span>,
+    <span class="key">"executioncontext"</span>: <span class="str">"-1"</span>,
+    <span class="key">"script"</span>: <span class="str">"&lt;base64-encoded-powershell-script&gt;"</span>,
+    <span class="key">"encoding"</span>: <span class="str">"base64"</span>
+  }
 }</pre>
     </div>
 
@@ -872,7 +1109,7 @@
   <div class="re-modal" id="re-modal">
 
     <div class="re-topbar">
-      <div class="re-logo">⚡ Rule Engine</div>
+      <div class="re-logo">⚡ JSON VIEWER</div>
       <div class="re-sub">JSON → Live UI with Dependency Rules</div>
       <button class="re-close-btn" onclick="closeRuleEngine()">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
