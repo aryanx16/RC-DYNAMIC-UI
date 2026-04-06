@@ -1,57 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dynamic Command Schema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
 
   <style>
+    /* ═══════════════════════════════════════════════════
+       SCHEMA PAGE STYLES
+    ═══════════════════════════════════════════════════ */
     :root {
       --bg: #0d0d10;
       --bg-surface: #141417;
       --bg-raised: #1c1c21;
       --bg-hover: #222228;
       --bg-active: #2a2a32;
-
-      --border: rgba(255, 255, 255, 0.07);
-      --border-strong: rgba(255, 255, 255, 0.13);
-
+      --border: rgba(255,255,255,0.07);
+      --border-strong: rgba(255,255,255,0.13);
       --text-1: #f0f0f4;
       --text-2: #9090a0;
       --text-3: #eeeef5;
-
       --accent: #6c63ff;
-      --accent-glow: rgba(108, 99, 255, 0.18);
-      --accent-subtle: rgba(108, 99, 255, 0.09);
-
+      --accent-glow: rgba(108,99,255,0.18);
+      --accent-subtle: rgba(108,99,255,0.09);
       --syn-key: #7dd3fc;
       --syn-str: #6ee7b7;
       --syn-num: #c084fc;
       --syn-kw: #f9a8d4;
       --syn-cmt: #a1a1a3;
-
       --font-ui: 'Syne', system-ui, sans-serif;
-      --font-code: 'IBM Plex Mono', 'Fira Code', monospace;
-
-      --r-sm: 6px;
-      --r-md: 10px;
-      --r-lg: 16px;
-      --r-xl: 22px;
+      --font-code: 'IBM Plex Mono','Fira Code',monospace;
+      --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 22px;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
 
     body {
       font-family: var(--font-ui);
@@ -63,10 +48,7 @@
       line-height: 1.6;
     }
 
-    .shell {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+    .shell { max-width: 1000px; margin: 0 auto; }
 
     .header {
       margin-bottom: 48px;
@@ -76,620 +58,526 @@
     }
 
     .header-icon {
-      width: 48px;
-      height: 48px;
+      width: 48px; height: 48px;
       border-radius: var(--r-md);
       background: var(--accent-subtle);
-      border: 1px solid rgba(108, 99, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid rgba(108,99,255,0.25);
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
 
-    .header-icon svg {
-      width: 22px;
-      height: 22px;
-      opacity: 0.85;
-    }
+    .header-icon svg { width:22px; height:22px; opacity:.85; }
 
     .header-text h1 {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 22px; font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-1);
-      line-height: 1.2;
-      margin-bottom: 6px;
+      color: var(--text-1); line-height: 1.2; margin-bottom: 6px;
     }
 
     .header-text p {
-      font-size: 14px;
-      color: var(--text-2);
-      font-weight: 400;
-      max-width: 520px;
-      line-height: 1.5;
+      font-size: 14px; color: var(--text-2);
+      font-weight: 400; max-width: 520px; line-height: 1.5;
     }
 
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 40px;
-    }
-
-    .cat {
+    /* ── Rule Engine Button ── */
+    .rule-engine-btn {
+      margin-left: auto;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 100px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1px solid transparent;
+      gap: 8px;
+      padding: 10px 18px;
       font-family: var(--font-ui);
-    }
-
-    .cat-letter {
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 700;
-      width: 16px;
-      height: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+      border: none;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rule-engine-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .rule-engine-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(108,99,255,0.5);
+    }
+
+    .rule-engine-btn:active { transform: translateY(0); }
+
+    .rule-engine-btn svg { width:15px; height:15px; }
+
+    .btn-pulse {
+      width: 7px; height: 7px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      background: #22d3a0;
+      box-shadow: 0 0 0 0 rgba(34,211,160,0.6);
+      animation: pulse-ring 1.8s ease-out infinite;
     }
 
-    .cat.vis {
-      background: rgba(56, 130, 246, .1);
-      color: #7cb9ff;
-      border-color: rgba(56, 130, 246, .2);
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(34,211,160,0.6); }
+      70%  { box-shadow: 0 0 0 6px rgba(34,211,160,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,211,160,0); }
     }
 
-    .cat.vis .cat-letter {
-      background: rgba(56, 130, 246, .2);
-    }
-
-    .cat.ena {
-      background: rgba(52, 199, 89, .09);
-      color: #6ee7b7;
-      border-color: rgba(52, 199, 89, .18);
-    }
-
-    .cat.ena .cat-letter {
-      background: rgba(52, 199, 89, .18);
-    }
-
-    .cat.req {
-      background: rgba(251, 146, 60, .1);
-      color: #fbbf78;
-      border-color: rgba(251, 146, 60, .2);
-    }
-
-    .cat.req .cat-letter {
-      background: rgba(251, 146, 60, .18);
-    }
-
-    .cat.val {
-      background: rgba(249, 115, 122, .1);
-      color: #fca5a5;
-      border-color: rgba(249, 115, 122, .2);
-    }
-
-    .cat.val .cat-letter {
-      background: rgba(249, 115, 122, .18);
-    }
-
-    .cat.opt {
-      background: rgba(45, 212, 191, .09);
-      color: #5eead4;
-      border-color: rgba(45, 212, 191, .18);
-    }
-
-    .cat.opt .cat-letter {
-      background: rgba(45, 212, 191, .18);
-    }
-
-    .cat.mut {
-      background: rgba(244, 114, 182, .09);
-      color: #f0abcb;
-      border-color: rgba(244, 114, 182, .18);
-    }
-
-    .cat.mut .cat-letter {
-      background: rgba(244, 114, 182, .18);
-    }
-
-    .cat.act {
-      background: rgba(167, 139, 250, .1);
-      color: #c4b5fd;
-      border-color: rgba(167, 139, 250, .2);
-    }
-
-    .cat.act .cat-letter {
-      background: rgba(167, 139, 250, .18);
-    }
-
+    /* ── Nav ── */
     .nav {
-      display: flex;
-      gap: 2px;
+      display: flex; gap: 2px;
       padding: 4px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       margin-bottom: 32px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      overflow-x: auto; scrollbar-width: none;
       flex-wrap: wrap;
     }
-
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
+    .nav::-webkit-scrollbar { display: none; }
 
     .nav-btn {
-      flex: 1 1 auto;
-      min-width: max-content;
+      flex: 1 1 auto; min-width: max-content;
       padding: 9px 14px;
-      font-family: var(--font-ui);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-2);
-      background: transparent;
-      border: none;
-      border-radius: var(--r-md);
-      cursor: pointer;
-      transition: color .15s, background .15s;
-      letter-spacing: .01em;
-      white-space: nowrap;
+      font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+      color: var(--text-2); background: transparent;
+      border: none; border-radius: var(--r-md);
+      cursor: pointer; transition: color .15s, background .15s;
+      letter-spacing: .01em; white-space: nowrap;
     }
-
-    .nav-btn:hover {
-      color: var(--text-1);
-      background: var(--bg-hover);
-    }
-
+    .nav-btn:hover { color: var(--text-1); background: var(--bg-hover); }
     .nav-btn.active {
-      color: var(--text-1);
-      background: var(--bg-raised);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .05);
+      color: var(--text-1); background: var(--bg-raised);
+      box-shadow: 0 1px 3px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05);
     }
 
-    .panel {
-      display: none;
-    }
-
+    .panel { display: none; }
     .panel.active {
       display: block;
-      animation: slideUp .22s cubic-bezier(.16, 1, .3, 1);
+      animation: slideUp .22s cubic-bezier(.16,1,.3,1);
     }
-
     @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity:0; transform:translateY(6px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
     .slabel {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-3); margin-bottom: 14px;
     }
 
-    .code-wrap {
-      position: relative;
-      margin-bottom: 28px;
-    }
+    .code-wrap { position: relative; margin-bottom: 28px; }
 
     pre {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 22px 24px;
-      font-family: var(--font-code);
-      font-size: 13px;
-      line-height: 1.75;
-      color: var(--text-1);
-      overflow-x: auto;
-      white-space: pre;
-      tab-size: 2;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 22px 24px;
+      font-family: var(--font-code); font-size: 13px;
+      line-height: 1.75; color: var(--text-1);
+      overflow-x: auto; white-space: pre; tab-size: 2;
     }
+    pre::-webkit-scrollbar { height: 6px; }
+    pre::-webkit-scrollbar-track { background: transparent; }
+    pre::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
 
-    pre::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    pre::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    pre::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 10px;
-    }
-
-    .kw {
-      color: var(--syn-kw);
-      font-style: italic;
-    }
-
-    .str {
-      color: var(--syn-str);
-    }
-
-    .num {
-      color: var(--syn-num);
-    }
-
-    .key {
-      color: var(--syn-key);
-    }
-
-    .cmt {
-      color: var(--syn-cmt);
-      font-style: italic;
-    }
+    .kw  { color: var(--syn-kw);  font-style: italic; }
+    .str { color: var(--syn-str); }
+    .num { color: var(--syn-num); }
+    .key { color: var(--syn-key); }
+    .cmt { color: var(--syn-cmt); font-style: italic; }
 
     .copy-btn {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      position: absolute; top: 14px; right: 14px;
+      display: flex; align-items: center; gap: 6px;
       padding: 5px 12px;
-      font-size: 11px;
-      font-weight: 600;
-      font-family: var(--font-ui);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      background: var(--bg-raised);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity .15s, color .15s, border-color .15s, background .15s;
+      font-size: 11px; font-weight: 600;
+      font-family: var(--font-ui); letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text-3);
+      background: var(--bg-raised); border: 1px solid var(--border);
+      border-radius: var(--r-sm); cursor: pointer;
+      opacity: 0; transition: opacity .15s, color .15s, border-color .15s, background .15s;
     }
-
-    .copy-btn svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .code-wrap:hover .copy-btn {
-      opacity: 1;
-    }
-
-    .copy-btn:hover {
-      color: var(--text-1);
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
-
-    .copy-btn.done {
-      color: var(--syn-str);
-      border-color: rgba(110, 231, 183, .3);
-    }
+    .copy-btn svg { width:12px; height:12px; }
+    .code-wrap:hover .copy-btn { opacity: 1; }
+    .copy-btn:hover { color: var(--text-1); background: var(--bg-hover); border-color: var(--border-strong); }
+    .copy-btn.done { color: var(--syn-str); border-color: rgba(110,231,183,.3); }
 
     .schema-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 32px;
+      gap: 12px; margin-top: 32px;
     }
-
     .schema-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 16px 18px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 16px 18px;
       transition: border-color .15s, background .15s;
     }
+    .schema-card:hover { border-color: var(--border-strong); background: var(--bg-raised); }
+    .schema-card .card-num { font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--accent); opacity:.7; margin-bottom:6px; }
+    .schema-card .card-key { font-family:var(--font-code); font-size:13.5px; color:var(--syn-key); margin-bottom:4px; }
+    .schema-card .card-desc { font-size:12px; color:var(--text-2); line-height:1.5; }
 
-    .schema-card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-raised);
-    }
-
-    .schema-card .card-num {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: var(--accent);
-      opacity: .7;
-      margin-bottom: 6px;
-    }
-
-    .schema-card .card-key {
-      font-family: var(--font-code);
-      font-size: 13.5px;
-      color: var(--syn-key);
-      margin-bottom: 4px;
-    }
-
-    .schema-card .card-desc {
-      font-size: 12px;
-      color: var(--text-2);
-      line-height: 1.5;
-    }
-
-    .op-section {
-      margin-bottom: 28px;
-    }
-
+    .op-section { margin-bottom: 28px; }
     .op-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 10px;
+      font-size:11px; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--text-3); margin-bottom:10px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .op-title::after { content:''; flex:1; height:1px; background:var(--border); }
+    .op-grid { display:flex; flex-wrap:wrap; gap:6px; }
+    .op-pill {
+      font-family:var(--font-code); font-size:12px;
+      color:var(--syn-str); background:rgba(110,231,183,.07);
+      border:1px solid rgba(110,231,183,.15); border-radius:100px; padding:4px 12px;
+    }
+    .op-pill.context { color:var(--syn-kw); background:rgba(249,168,212,.07); border-color:rgba(249,168,212,.15); }
+    .op-note { font-size:11.5px; color:var(--text-3); font-style:italic; margin-top:4px; padding-left:2px; }
+
+    .action-group { margin-bottom:24px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; }
+    .action-group-header { padding:10px 18px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+    .action-group-header .dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+    .action-row { display:flex; align-items:baseline; gap:12px; padding:9px 18px; border-bottom:1px solid var(--border); transition:background .1s; }
+    .action-row:last-child { border-bottom:none; }
+    .action-row:hover { background:var(--bg-hover); }
+    .action-type { font-family:var(--font-code); font-size:12.5px; color:var(--syn-kw); flex-shrink:0; min-width:200px; }
+    .action-desc { font-size:12px; color:var(--text-2); line-height:1.4; }
+    .val-row { display:flex; align-items:baseline; gap:16px; padding:9px 18px; border-bottom:1px solid var(--border); transition:background .1s; }
+    .val-row:last-child { border-bottom:none; }
+    .val-row:hover { background:var(--bg-hover); }
+    .val-keyword { font-family:var(--font-code); font-size:12.5px; color:var(--syn-str); flex-shrink:0; min-width:220px; }
+    .val-desc { font-size:12px; color:var(--text-2); line-height:1.4; }
+
+    .pattern-nav { display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap; }
+    .pat-btn {
+      font-family:var(--font-ui); font-size:11.5px; font-weight:600;
+      padding:5px 12px; border-radius:100px; border:1px solid var(--border);
+      background:transparent; color:var(--text-2); cursor:pointer; transition:all .15s; letter-spacing:.02em;
+    }
+    .pat-btn:hover { color:var(--text-1); border-color:var(--border-strong); }
+    .pat-btn.active { background:var(--accent-subtle); color:#a5b4fc; border-color:rgba(108,99,255,.3); }
+
+    .info-banner {
+      font-size:14px; color:var(--text-2); line-height:1.65; margin-bottom:24px;
+      padding:14px 18px; background:var(--bg-raised); border:1px solid var(--border);
+      border-left:3px solid var(--accent); border-radius:var(--r-md);
+    }
+    .info-banner code { font-family:var(--font-code); font-size:12px; color:var(--syn-key); }
+
+    /* ═══════════════════════════════════════════════════
+       RULE ENGINE MODAL OVERLAY
+    ═══════════════════════════════════════════════════ */
+    .re-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(5,5,8,0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      animation: none;
+    }
+    .re-overlay.open {
+      display: flex;
+      animation: overlayIn .25s ease;
+    }
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .re-modal {
+      width: min(150vw, 2100px);
+      height: 100vh;
+      background: #0d0f14;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      animation: slideFromRight .28s cubic-bezier(.16,1,.3,1);
+      box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+    }
+    @keyframes slideFromRight {
+      from { transform: translateX(60px); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    .re-topbar {
+      padding: 14px 24px;
+      border-bottom: 1px solid #2a2f40;
+      background: #13161e;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
+      flex-shrink: 0;
     }
-
-    .op-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
+    .re-topbar .re-logo {
+      font-size: 16px; font-weight: 800; letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #5b8aff, #22d3a0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .op-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .re-topbar .re-sub {
+      font-size: 11px; color: #7a819a;
+      font-family: 'JetBrains Mono', monospace;
     }
-
-    .op-pill {
-      font-family: var(--font-code);
-      font-size: 12px;
-      color: var(--syn-str);
-      background: rgba(110, 231, 183, .07);
-      border: 1px solid rgba(110, 231, 183, .15);
-      border-radius: 100px;
-      padding: 4px 12px;
+    .re-close-btn {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+      color: #7a819a; background: #1a1e28;
+      border: 1px solid #2a2f40; border-radius: 7px;
+      cursor: pointer; transition: all .15s;
     }
+    .re-close-btn:hover { color: #e8eaf0; border-color: #5b8aff; }
+    .re-close-btn svg { width:14px; height:14px; }
 
-    .op-pill.context {
-      color: var(--syn-kw);
-      background: rgba(249, 168, 212, .07);
-      border-color: rgba(249, 168, 212, .15);
-    }
-
-    .op-note {
-      font-size: 11.5px;
-      color: var(--text-3);
-      font-style: italic;
-      margin-top: 4px;
-      padding-left: 2px;
-    }
-
-    .action-group {
-      margin-bottom: 24px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
+    /* ─── Rule Engine inner layout ─── */
+    .re-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       overflow: hidden;
     }
 
-    .action-group-header {
+    .re-panel {
+      display: flex; flex-direction: column;
+      border-right: 1px solid #2a2f40;
+      overflow: hidden;
+    }
+
+    .re-panel-header {
       padding: 10px 18px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .action-group-header .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      background: #1a1e28;
+      border-bottom: 1px solid #2a2f40;
+      display: flex; align-items: center; gap: 8px;
       flex-shrink: 0;
     }
+    .re-dot { width:7px; height:7px; border-radius:50%; }
+    .re-dot-blue  { background:#5b8aff; box-shadow:0 0 7px #5b8aff; }
+    .re-dot-green { background:#22d3a0; box-shadow:0 0 7px #22d3a0; }
+    .re-panel-title { font-size:10px; font-family:'JetBrains Mono',monospace; color:#7a819a; text-transform:uppercase; letter-spacing:1.5px; }
+    .re-panel-actions { margin-left:auto; display:flex; gap:8px; }
+    .re-btn {
+      font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 12px;
+      border-radius:5px; border:1px solid #2a2f40; cursor:pointer;
+      transition:all .15s; background:#222636; color:#e8eaf0;
+    }
+    .re-btn:hover { border-color:#5b8aff; color:#5b8aff; }
+    .re-btn-primary { background:#5b8aff; border-color:#5b8aff; color:#fff; }
+    .re-btn-primary:hover { background:#4a79ee; border-color:#4a79ee; color:#fff; }
 
-    .action-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 9px 18px;
-      border-bottom: 1px solid var(--border);
-      transition: background .1s;
+    #re-json-editor {
+      flex: 1; width: 100%;
+      background: #0d0f14; color: #a8c0ff;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7;
+      padding: 18px; border: none; outline: none; resize: none; overflow-y: auto; tab-size: 2;
+    }
+    #re-json-editor::selection { background: rgba(91,138,255,0.3); }
+
+    .re-error-bar {
+      padding: 7px 14px; background: rgba(255,77,106,0.12);
+      border-top: 1px solid rgba(255,77,106,0.3);
+      font-family: 'JetBrains Mono',monospace; font-size:11px; color:#ff4d6a; display:none;
+    }
+    .re-error-bar.visible { display:block; }
+
+    /* Preview panel */
+    .re-preview-panel {
+      display: flex; flex-direction: column;
+      overflow: hidden; background: #0d0f14;
+    }
+    .re-preview-scroll {
+      flex:1; overflow-y:auto; padding:28px 32px;
+    }
+    .re-preview-scroll::-webkit-scrollbar { width:4px; }
+    .re-preview-scroll::-webkit-scrollbar-track { background:transparent; }
+    .re-preview-scroll::-webkit-scrollbar-thumb { background:#2a2f40; border-radius:2px; }
+
+    /* Form elements inside engine */
+    .re-form-container { max-width: 480px; margin:0 auto; }
+    .re-form-title { font-size:20px; font-weight:800; margin-bottom:5px; color:#e8eaf0; }
+    .re-form-subtitle { font-size:11px; color:#7a819a; font-family:'JetBrains Mono',monospace; margin-bottom:28px; }
+
+    .re-form-group { margin-bottom:18px; transition:all .2s; }
+    .re-form-group.hidden { display:none; }
+
+    .re-label {
+      display:flex; align-items:center; gap:6px;
+      font-size:12px; font-weight:600; color:#e8eaf0; margin-bottom:6px;
+    }
+    .re-label .req { color:#ff4d6a; font-size:13px; line-height:1; }
+    .re-label .info-tip {
+      font-size:10px; font-family:'JetBrains Mono',monospace;
+      color:#7a819a; font-weight:400; margin-left:auto;
+      cursor:help; background:#222636; padding:2px 7px;
+      border-radius:4px; border:1px solid #2a2f40;
     }
 
-    .action-row:last-child {
-      border-bottom: none;
+    .re-form-container input[type="text"],
+    .re-form-container input[type="password"],
+    .re-form-container input[type="number"],
+    .re-form-container textarea,
+    .re-form-container select {
+      width:100%; background:#1a1e28; border:1px solid #2a2f40;
+      border-radius:7px; padding:9px 12px;
+      font-family:'JetBrains Mono',monospace; font-size:12px;
+      color:#e8eaf0; outline:none;
+      transition:border-color .15s, box-shadow .15s; appearance:none;
+    }
+    .re-form-container input:focus,
+    .re-form-container select:focus,
+    .re-form-container textarea:focus {
+      border-color:#5b8aff; box-shadow:0 0 0 3px rgba(91,138,255,.15);
+    }
+    .re-form-container input:disabled,
+    .re-form-container select:disabled { opacity:.4; cursor:not-allowed; }
+    .re-form-container select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a819a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 12px center;
+      padding-right:32px; cursor:pointer;
     }
 
-    .action-row:hover {
-      background: var(--bg-hover);
+    /* Toggle */
+    .re-toggle-wrap { display:flex; align-items:center; gap:10px; }
+    .re-toggle { position:relative; width:40px; height:22px; flex-shrink:0; }
+    .re-toggle input { opacity:0; width:0; height:0; }
+    .re-toggle-track {
+      position:absolute; inset:0;
+      background:#222636; border:1px solid #2a2f40; border-radius:11px;
+      cursor:pointer; transition:background .2s, border-color .2s;
+    }
+    .re-toggle-track::after {
+      content:''; position:absolute; left:3px; top:3px; width:14px; height:14px;
+      background:#7a819a; border-radius:50%; transition:transform .2s, background .2s;
+    }
+    .re-toggle input:checked + .re-toggle-track { background:rgba(91,138,255,.2); border-color:#5b8aff; }
+    .re-toggle input:checked + .re-toggle-track::after { transform:translateX(18px); background:#5b8aff; }
+    .re-toggle input:disabled + .re-toggle-track { opacity:.4; cursor:not-allowed; }
+    .re-toggle-label { font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a819a; }
+
+    /* Checkbox */
+    .re-checkbox-wrap { display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+    .re-checkbox-wrap input[type="checkbox"] {
+      width:16px; height:16px; border:1px solid #2a2f40; border-radius:4px;
+      background:#1a1e28; cursor:pointer; accent-color:#5b8aff; flex-shrink:0;
+    }
+    .re-checkbox-wrap span { font-size:12px; color:#e8eaf0; font-family:'JetBrains Mono',monospace; }
+
+    /* Radio */
+    .re-radio-group { display:flex; flex-direction:column; gap:6px; }
+    .re-radio-item {
+      display:flex; align-items:center; gap:8px; padding:9px 12px;
+      border:1px solid #2a2f40; border-radius:7px; cursor:pointer;
+      transition:border-color .15s, background .15s; background:#1a1e28;
+    }
+    .re-radio-item:hover { border-color:#5b8aff; }
+    .re-radio-item input[type="radio"] { width:auto; accent-color:#5b8aff; cursor:pointer; }
+    .re-radio-item span { font-size:12px; font-family:'JetBrains Mono',monospace; }
+    .re-radio-item.selected { border-color:#5b8aff; background:rgba(91,138,255,.08); }
+
+    /* Errors */
+    .re-field-error {
+      display:none; font-size:11px; font-family:'JetBrains Mono',monospace;
+      color:#ff4d6a; margin-top:5px; padding:4px 10px;
+      background:rgba(255,77,106,.08); border-radius:5px; border-left:2px solid #ff4d6a;
+    }
+    .re-field-error.visible { display:block; }
+    .re-form-container input.has-error,
+    .re-form-container select.has-error,
+    .re-form-container textarea.has-error {
+      border-color:#ff4d6a !important; box-shadow:0 0 0 3px rgba(255,77,106,.12) !important;
     }
 
-    .action-type {
-      font-family: var(--font-code);
-      font-size: 12.5px;
-      color: var(--syn-kw);
-      flex-shrink: 0;
-      min-width: 200px;
+    /* Rules log */
+    .re-rules-log {
+      padding:14px 18px; border-top:1px solid #2a2f40; background:#13161e;
+      max-height:150px; overflow-y:auto; flex-shrink:0;
     }
+    .re-rules-log-title { font-size:10px; font-family:'JetBrains Mono',monospace; color:#7a819a; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:7px; }
+    .re-log-entry {
+      font-family:'JetBrains Mono',monospace; font-size:11px; padding:2px 0;
+      display:flex; align-items:center; gap:8px; color:#7a819a;
+      border-bottom:1px solid rgba(255,255,255,.03); animation:reFadeIn .2s;
+    }
+    @keyframes reFadeIn { from { opacity:0; transform:translateY(-3px); } to { opacity:1; transform:none; } }
+    .re-log-rule { color:#5b8aff; }
+    .re-log-action { color:#22d3a0; }
+    .re-log-else { color:#f5c842; }
 
-    .action-desc {
-      font-size: 12px;
-      color: var(--text-2);
-      line-height: 1.4;
+    /* Submit */
+    .re-submit-btn {
+      width:100%; padding:12px; margin-top:10px;
+      background:linear-gradient(135deg, #5b8aff, #7c3aed);
+      border:none; border-radius:8px; color:#fff;
+      font-family:var(--font-ui); font-size:13px; font-weight:700;
+      cursor:pointer; transition:opacity .15s, transform .1s; letter-spacing:.5px;
     }
+    .re-submit-btn:hover { opacity:.9; transform:translateY(-1px); }
+    .re-submit-btn:active { transform:translateY(0); }
 
-    /* === Validation rows: keyword on left (highlighted), description on right === */
-    .val-row {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      padding: 9px 18px;
-      border-bottom: 1px solid var(--border);
-      transition: background .1s;
+    .re-success-msg {
+      display:none; padding:10px 14px;
+      background:rgba(34,211,160,.1); border:1px solid rgba(34,211,160,.3);
+      border-radius:8px; color:#22d3a0;
+      font-family:'JetBrains Mono',monospace; font-size:12px;
+      margin-top:10px; animation:reFadeIn .3s;
     }
-
-    .val-row:last-child {
-      border-bottom: none;
-    }
-
-    .val-row:hover {
-      background: var(--bg-hover);
-    }
-
-    .val-keyword {
-      font-family: var(--font-code);
-      font-size: 12.5px;
-      color: var(--syn-str);
-      /* green, like op-pill color */
-      flex-shrink: 0;
-      min-width: 220px;
-    }
-
-    .val-desc {
-      font-size: 12px;
-      color: var(--text-2);
-      line-height: 1.4;
-    }
-
-    .pattern-nav {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .pat-btn {
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-2);
-      cursor: pointer;
-      transition: all .15s;
-      letter-spacing: .02em;
-    }
-
-    .pat-btn:hover {
-      color: var(--text-1);
-      border-color: var(--border-strong);
-    }
-
-    .pat-btn.active {
-      background: var(--accent-subtle);
-      color: #a5b4fc;
-      border-color: rgba(108, 99, 255, .3);
-    }
-
-    .info-banner {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.65;
-      margin-bottom: 24px;
-      padding: 14px 18px;
-      background: var(--bg-raised);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--r-md);
-    }
-
-    .info-banner code {
-      font-family: var(--font-code);
-      font-size: 12px;
-      color: var(--syn-key);
-    }
+    .re-success-msg.visible { display:block; }
+    .re-empty-state { text-align:center; padding:50px 20px; color:#7a819a; font-family:'JetBrains Mono',monospace; font-size:12px; }
+    .re-empty-state .icon { font-size:32px; margin-bottom:10px; }
   </style>
 </head>
 
 <body>
+<div class="shell">
 
-  <div class="shell">
-
-    <div class="header">
-      <div class="header-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linecap="round"
-          stroke-linejoin="round">
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-      </div>
-      <div class="header-text">
-        <h1>Dynamic Command Schema</h1>
-        <p>Reference for the JSON-based UI rule engine — fields, dependency rules, validation rules, operators, actions,
-          and patterns.</p>
-      </div>
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
     </div>
-    <!-- 
-  <div class="categories">
-    <span class="cat vis"><span class="cat-letter">A</span> Visibility</span>
-    <span class="cat ena"><span class="cat-letter">B</span> Enable/Disable</span>
-    <span class="cat req"><span class="cat-letter">C</span> Required</span>
-    <span class="cat val"><span class="cat-letter">D</span> Value</span>
-    <span class="cat val"><span class="cat-letter">E</span> Validation</span>
-    <span class="cat mut"><span class="cat-letter">F</span> Mutual exclusion</span>
-    <span class="cat act"><span class="cat-letter">G</span> Data-type/range</span>
-    <span class="cat act"><span class="cat-letter">H</span> Side-effect</span>
-  </div> -->
+    <div class="header-text">
+      <h1>Dynamic Command Schema</h1>
+      <p>Reference for the JSON-based UI rule engine — fields, dependency rules, validation rules, operators, actions, and patterns.</p>
+    </div>
+    <button class="rule-engine-btn" onclick="openRuleEngine()">
+      <div class="btn-pulse"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      Rule Engine
+    </button>
+  </div>
 
-    <nav class="nav" role="tablist">
-      <button class="nav-btn active" onclick="show('overview',this)">Overview</button>
-      <!-- <button class="nav-btn" onclick="show('fields',this)">Fields</button> -->
-      <button class="nav-btn" onclick="show('deprules',this)">Dependency Rules</button>
-      <button class="nav-btn" onclick="show('valrules',this)">Validation Rules</button>
-      <button class="nav-btn" onclick="show('operators',this)">Operators</button>
-      <button class="nav-btn" onclick="show('patterns',this)">Examples</button>
-      <!-- <button class="nav-btn" onclick="show('context',this)">Context Rules</button> -->
-      <button class="nav-btn" onclick="show('registry',this)">Registry RC Template</button>
-    </nav>
+  <!-- ── Nav ── -->
+  <nav class="nav" role="tablist">
+    <button class="nav-btn active" onclick="show('overview',this)">Overview</button>
+    <button class="nav-btn" onclick="show('deprules',this)">Dependency Rules</button>
+    <button class="nav-btn" onclick="show('valrules',this)">Validation Rules</button>
+    <button class="nav-btn" onclick="show('operators',this)">Operators</button>
+    <button class="nav-btn" onclick="show('patterns',this)">Examples</button>
+    <button class="nav-btn" onclick="show('registry',this)">Registry RC Template</button>
+  </nav>
 
-    <!-- ══════════════════════════════════════════════
-       OVERVIEW
-  ══════════════════════════════════════════════ -->
-    <div id="tab-overview" class="panel active">
-      <div class="slabel">Top-level root structure</div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-overview" onclick="copyBlock('overview-pre','copy-overview')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="overview-pre"><span class="cmt">// Root schema — every dynamic command UI</span>
+  <!-- ══ OVERVIEW ══ -->
+  <div id="tab-overview" class="panel active">
+    <div class="slabel">Top-level root structure</div>
+    <div class="code-wrap">
+      <button class="copy-btn" id="copy-overview" onclick="copyBlock('overview-pre','copy-overview')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
+      </button>
+      <pre id="overview-pre"><span class="cmt">// Root schema — every dynamic command UI</span>
 {
   <span class="cmt">// 0. Command metadata</span>
-  <span class="key">"properties"</span>:{ },
-   <!-- {
-    <span class="key">"id"</span>: <span class="str">"domain_join_command"</span>,
-    <span class="key">"title"</span>: <span class="str">"Domain Join / Unjoin"</span>,
-    <span class="key">"description"</span>: <span class="str">"About this command"</span>,
-    <span class="key">"commandtype"</span>: <span class="str">"PowerShell"</span>,
-    <span class="key">"identity"</span>: {
-      <span class="key">"publisher"</span>: <span class="str">"Promobi Technologies"</span>,
-      <span class="key">"version"</span>: <span class="str">"1.0"</span>
-    } -->
+  <span class="key">"properties"</span>: { },
+
   <span class="cmt">// 1. UI controls</span>
   <span class="key">"fields"</span>: [ <span class="cmt">/* field objects */</span> ],
 
@@ -705,124 +593,32 @@
     <span class="key">"encoding"</span>: <span class="str">"encoding type"</span>
   }
 }</pre>
-      </div>
-
-      <div class="schema-grid">
-        <div class="schema-card">
-          <div class="card-num">00</div>
-          <div class="card-key">"properties"</div>
-          <div class="card-desc">Command metadata: id, title, description, commandtype, publisher, version.</div>
-        </div>
-        <div class="schema-card">
-          <div class="card-num">01</div>
-          <div class="card-key">"fields"</div>
-          <div class="card-desc">UI control definitions — type, default values, validators, and initial state.</div>
-        </div>
-        <div class="schema-card">
-          <div class="card-num">02</div>
-          <div class="card-key">"dependencyRules"</div>
-          <div class="card-desc">Evaluated on every field change. Control visibility, enabled state, required, and
-            values.</div>
-        </div>
-        <div class="schema-card">
-          <div class="card-num">03</div>
-          <div class="card-key">"validationRules"</div>
-          <div class="card-desc">Run only on form submit. Can be reused by backend for server-side validation.</div>
-        </div>
-        <div class="schema-card">
-          <div class="card-num">04</div>
-          <div class="card-key">"content"</div>
-          <div class="card-desc">Script payload to execute — base64-encoded PowerShell, Bash, or other script body.
-          </div>
-        </div>
-      </div>
     </div>
-
-    <!-- ══════════════════════════════════════════════
-       FIELDS
-  ══════════════════════════════════════════════ -->
-    <div id="tab-fields" class="panel">
-      <div class="slabel">Field object shape</div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-fields" onclick="copyBlock('fields-pre','copy-fields')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="fields-pre">{
-  <span class="key">"id"</span>: <span class="str">"RCF_DOMAIN_NAME"</span>,        <span class="cmt">// unique key</span>
-  <span class="key">"label"</span>: <span class="str">"Domain Name"</span>,
-  <span class="key">"infotext"</span>: <span class="str">"Enter your AD domain"</span>,
-  <span class="key">"placeholdermask"</span>: <span class="str">"e.g. corp.example.com"</span>,
-
-  <span class="cmt">// Control type</span>
-  <span class="key">"controltype"</span>: <span class="str">"text"</span>,
-  <span class="cmt">// text | password | dropdown | multiselect |</span>
-  <span class="cmt">// toggle | checkbox | radio | number |</span>
-  <span class="cmt">// date | daterange | textarea | file</span>
-
-  <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-  <span class="cmt">// String | Number | Boolean | Date | Array</span>
-
-  <span class="cmt">// Initial values</span>
-  <span class="key">"value"</span>: <span class="str">""</span>,
-  <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-
-  <span class="cmt">// Initial UI state (dependencyRules override at runtime)</span>
-  <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-  <span class="key">"isvisible"</span>: <span class="kw">true</span>,
-  <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-  <span class="key">"readonly"</span>: <span class="kw">false</span>,
-
-  <span class="cmt">// For dropdowns / multiselect / radio</span>
-  <span class="key">"list"</span>: [],
-  <span class="key">"minSelections"</span>: <span class="num">1</span>,
-  <span class="key">"maxSelections"</span>: <span class="num">3</span>,
-
-  <span class="cmt">// For number fields</span>
-  <span class="key">"min"</span>: <span class="num">0</span>,
-  <span class="key">"max"</span>: <span class="num">65535</span>,
-  <!-- <span class="cmt">// Field-level validators (always active)</span>
-  <span class="key">"validators"</span>: [
-    {
-      <span class="key">"type"</span>: <span class="str">"regex"</span>,
-      <span class="key">"pattern"</span>: <span class="str">"^[A-Za-z0-9.-]+$"</span>,
-      <span class="key">"message"</span>: <span class="str">"Enter a valid domain name."</span>
-    }
-  ], -->
-  <span class="key">"emptyerrormsg"</span>: <span class="str">"This field is required."</span>
-}</pre>
-      </div>
+    <div class="schema-grid">
+      <div class="schema-card"><div class="card-num">00</div><div class="card-key">"properties"</div><div class="card-desc">Command metadata: id, title, description, commandtype, publisher, version.</div></div>
+      <div class="schema-card"><div class="card-num">01</div><div class="card-key">"fields"</div><div class="card-desc">UI control definitions — type, default values, validators, and initial state.</div></div>
+      <div class="schema-card"><div class="card-num">02</div><div class="card-key">"dependencyRules"</div><div class="card-desc">Evaluated on every field change. Control visibility, enabled state, required, and values.</div></div>
+      <div class="schema-card"><div class="card-num">03</div><div class="card-key">"validationRules"</div><div class="card-desc">Run only on form submit. Can be reused by backend for server-side validation.</div></div>
+      <div class="schema-card"><div class="card-num">04</div><div class="card-key">"content"</div><div class="card-desc">Script payload to execute — base64-encoded PowerShell, Bash, or other script body.</div></div>
     </div>
+  </div>
 
-    <!-- ══════════════════════════════════════════════
-       DEPENDENCY RULES
-  ══════════════════════════════════════════════ -->
-    <div id="tab-deprules" class="panel">
-      <div class="slabel">Dependency rule — object shape</div>
-      <div class="info-banner">
-        <code>dependencyRules</code> are evaluated on every field change in real-time. They control visibility,
-        enabled/disabled state, required state, field values, and option lists. Each rule has a <code>if</code>
-        condition, a <code>then</code> set of actions (condition true), and an optional <code>else</code> (condition
-        false).
-      </div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-deprules" onclick="copyBlock('deprules-pre','copy-deprules')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="deprules-pre"><span class="cmt">// Every dependency rule: id, priority, if, then, else (optional)</span>
+  <!-- ══ DEPENDENCY RULES ══ -->
+  <div id="tab-deprules" class="panel">
+    <div class="slabel">Dependency rule — object shape</div>
+    <div class="info-banner">
+      <code>dependencyRules</code> are evaluated on every field change in real-time. They control visibility, enabled/disabled state, required state, field values, and option lists. Each rule has a <code>if</code> condition, a <code>then</code> set of actions (condition true), and an optional <code>else</code> (condition false).
+    </div>
+    <div class="code-wrap">
+      <button class="copy-btn" id="copy-deprules" onclick="copyBlock('deprules-pre','copy-deprules')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
+      </button>
+      <pre id="deprules-pre"><span class="cmt">// Every dependency rule: id, priority, if, then, else (optional)</span>
 {
   <span class="key">"id"</span>: <span class="str">"write_value_fields_visibility"</span>,
   <span class="key">"priority"</span>: <span class="num">100</span>,          <span class="cmt">// higher = evaluated first</span>
   <span class="key">"description"</span>: <span class="str">"Show fields for write value"</span>,
 
-  <span class="cmt">// ── CONDITION ───────────────────────────────────────</span>
   <span class="key">"if"</span>: {
     <span class="key">"all"</span>: [                    <span class="cmt">// AND  (also: "any" for OR, "none" for NOR)</span>
       {
@@ -833,265 +629,116 @@
     ]
   },
 
-  <span class="cmt">// ── ACTIONS if condition is TRUE ──────────────────</span>
   <span class="key">"then"</span>: [
-    {
-      <span class="key">"type"</span>: <span class="str">"setVisibility"</span>,
-      <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_VALUE_NAME"</span>,<span class="str">"RCF_VALUE_TYPE"</span>],
-      <span class="key">"value"</span>: <span class="kw">true</span>
-    },
-    {
-      <span class="key">"type"</span>: <span class="str">"setRequired"</span>,
-      <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_VALUE_NAME"</span>,<span class="str">"RCF_VALUE_TYPE"</span>],
-      <span class="key">"value"</span>: <span class="kw">true</span>
-    }
+    { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
+    { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_DATA"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
   ],
 
-  <span class="cmt">// ── ACTIONS if condition is FALSE ─────────────────</span>
   <span class="key">"else"</span>: [
-    {
-      <span class="key">"type"</span>: <span class="str">"setVisibility"</span>,
-      <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>],
-      <span class="key">"value"</span>: <span class="kw">false</span>
-    },
-    {
-      <span class="key">"type"</span>: <span class="str">"setRequired"</span>,
-      <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>],
-      <span class="key">"value"</span>: <span class="kw">false</span>
-    },
-    {
-      <span class="key">"type"</span>: <span class="str">"clearValue"</span>,
-      <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>]
-    }
+    { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
+    { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
+    { <span class="key">"type"</span>: <span class="str">"clearValue"</span>,    <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>] }
   ]
 }</pre>
-      </div>
-
-      <div class="slabel">All available action types</div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#7cb9ff"></span>A — Visibility</div>
-        <div class="action-row"><span class="action-type">setVisibility</span><span class="action-desc">Show or hide
-            individual fields. <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--text-2)">value: true | false</code></span>
-        </div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#6ee7b7"></span>B — Enable / Disable</div>
-        <div class="action-row"><span class="action-type">setEnabled</span><span class="action-desc">Enable or disable a
-            field. Disabled fields are rendered but not interactive.</span></div>
-        <div class="action-row"><span class="action-type">setReadonly</span><span class="action-desc">Mark field as
-            read-only. Value is preserved and submitted.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#fbbf78"></span>C — Required</div>
-        <div class="action-row"><span class="action-type">setRequired</span><span class="action-desc">Mark field as
-            mandatory or optional at runtime.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#fca5a5"></span>D — Value</div>
-        <!-- <div class="action-row"><span class="action-type">setValue</span><span class="action-desc">Programmatically set
-            the field value.</span></div> -->
-        <div class="action-row"><span class="action-type">clearValue</span><span class="action-desc">Set value to
-            null/empty.</span></div>
-        <!-- <div class="action-row"><span class="action-type">resetField</span><span class="action-desc">Restore the field's
-            <code style="font-family:var(--font-code);font-size:11px;color:var(--text-2)">defaultvalue</code>.</span>
-        </div> -->
-        <!-- <div class="action-row"><span class="action-type">copyValue</span><span class="action-desc">Copy the value from
-            <code style="font-family:var(--font-code);font-size:11px;color:var(--text-2)">sourceField</code> into
-            target.</span></div> -->
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#fca5a5"></span>E — Inline Errors</div>
-        <div class="action-row"><span class="action-type">setError</span><span class="action-desc">Display an inline
-            error message on the target field.</span></div>
-        <!-- <div class="action-row"><span class="action-type">clearError</span><span class="action-desc">Remove any active
-            inline error.</span></div> -->
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#f0abcb"></span>F — Cardinality
-          &nbsp;</div>
-        <!-- <div class="action-row"><span class="action-type">setMinSelections</span><span class="action-desc">Minimum
-            required selections for a multiselect field.</span></div>
-        <div class="action-row"><span class="action-type">setMaxSelections</span><span class="action-desc">Maximum
-            allowed selections for a multiselect field.</span></div> -->
-        <div class="action-row"><span class="action-type">setMin</span><span class="action-desc">Set the minimum allowed
-            value for a number field.</span></div>
-        <div class="action-row"><span class="action-type">setMax</span><span class="action-desc">Set the maximum allowed
-            value for a number field.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#5eead4"></span>H — Option list</div>
-        <div class="action-row"><span class="action-type">setOptions</span><span class="action-desc">Replace the entire
-            option list for a dropdown or multiselect.</span></div>
-        <!-- <div class="action-row"><span class="action-type">appendOptions</span><span class="action-desc">Add items to the
-            existing option list.</span></div>
-        <div class="action-row"><span class="action-type">removeOptions</span><span class="action-desc">Remove specific
-            items from the option list.</span></div> -->
-      </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════
-       VALIDATION RULES
-  ══════════════════════════════════════════════ -->
-    <div id="tab-valrules" class="panel">
-      <div class="slabel">Validation rule — object shape</div>
-      <div class="info-banner">
-        <code>validationRules</code> run <strong>only at form submit</strong>, not on every field change. Each rule has
-        a <code>if</code> (applicability condition), an <code>assert</code> (what must be true to pass), a
-        <code>message</code> for the user, and <code>errorTargets</code> to highlight. Backend can reuse the same rules
-        for server-side validation.
-      </div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-valrules" onclick="copyBlock('valrules-pre','copy-valrules')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <!-- <pre id="valrules-pre"><span class="cmt">// Validation rule shape</span>
-{
-  <span class="key">"id"</span>: <span class="str">"vr_unique_id"</span>,
-  <span class="key">"description"</span>: <span class="str">"Human-readable description"</span>,
+    <div class="slabel">All available action types</div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#7cb9ff"></span>A — Visibility</div>
+      <div class="action-row"><span class="action-type">setVisibility</span><span class="action-desc">Show or hide individual fields. <code style="font-family:var(--font-code);font-size:11px;color:var(--text-2)">value: true | false</code></span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#6ee7b7"></span>B — Enable / Disable</div>
+      <div class="action-row"><span class="action-type">setEnabled</span><span class="action-desc">Enable or disable a field. Disabled fields are rendered but not interactive.</span></div>
+      <div class="action-row"><span class="action-type">setReadonly</span><span class="action-desc">Mark field as read-only. Value is preserved and submitted.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#fbbf78"></span>C — Required</div>
+      <div class="action-row"><span class="action-type">setRequired</span><span class="action-desc">Mark field as mandatory or optional at runtime.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#fca5a5"></span>D — Value</div>
+      <div class="action-row"><span class="action-type">clearValue</span><span class="action-desc">Set value to null/empty.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#fca5a5"></span>E — Inline Errors</div>
+      <div class="action-row"><span class="action-type">setError</span><span class="action-desc">Display an inline error message on the target field.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#f0abcb"></span>F — Cardinality</div>
+      <div class="action-row"><span class="action-type">setMin</span><span class="action-desc">Set the minimum allowed value for a number field.</span></div>
+      <div class="action-row"><span class="action-type">setMax</span><span class="action-desc">Set the maximum allowed value for a number field.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#5eead4"></span>H — Option list</div>
+      <div class="action-row"><span class="action-type">setOptions</span><span class="action-desc">Replace the entire option list for a dropdown or multiselect.</span></div>
+    </div>
+  </div>
 
-  <span class="cmt">// if — applicability condition (same syntax as dependencyRules)</span>
-  <span class="cmt">// Omit entirely to apply unconditionally on every submit.</span>
-  <span class="key">"if"</span>: {
-    <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Join"</span> }]
-  },
+  <!-- ══ VALIDATION RULES ══ -->
+  <div id="tab-valrules" class="panel">
+    <div class="slabel">Validation rule — object shape</div>
+    <div class="info-banner">
+      <code>validationRules</code> run <strong>only at form submit</strong>, not on every field change. Each rule has a <code>if</code> (applicability condition), an <code>assert</code> (what must be true to pass), a <code>message</code> for the user, and <code>errorTargets</code> to highlight.
+    </div>
 
-  <span class="cmt">// assert — what must be true for the form to pass</span>
-  <span class="key">"assert"</span>: {
-    <span class="key">"all"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"RCF_DOMAIN_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-    ]
-  },
+    <div class="slabel">All supported validation operators</div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#fbbf78"></span>Presence / Emptiness</div>
+      <div class="val-row"><span class="val-keyword">isNotEmpty</span><span class="val-desc">Field must have a value. Fails on null, empty string, empty array, or 0.</span></div>
+      <div class="val-row"><span class="val-keyword">isEmpty</span><span class="val-desc">Field must be empty. Useful for mutual-exclusion checks at submit time.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#7cb9ff"></span>Equality &amp; Membership</div>
+      <div class="val-row"><span class="val-keyword">equals</span><span class="val-desc">Field value must exactly match the given constant.</span></div>
+      <div class="val-row"><span class="val-keyword">notEquals</span><span class="val-desc">Field value must not match the given constant.</span></div>
+      <div class="val-row"><span class="val-keyword">equalsField</span><span class="val-desc">Field value must match another field's value. Classic password-confirm check.</span></div>
+      <div class="val-row"><span class="val-keyword">in</span><span class="val-desc">Field value must be one of a permitted set of values.</span></div>
+      <div class="val-row"><span class="val-keyword">notIn</span><span class="val-desc">Field value must not be any of the given values.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#6ee7b7"></span>String Format</div>
+      <div class="val-row"><span class="val-keyword">matchesRegex</span><span class="val-desc">Field value must match the given regex pattern.</span></div>
+      <div class="val-row"><span class="val-keyword">contains</span><span class="val-desc">Field value must contain the given substring.</span></div>
+      <div class="val-row"><span class="val-keyword">notContains</span><span class="val-desc">Field value must not contain the given substring.</span></div>
+      <div class="val-row"><span class="val-keyword">startsWith</span><span class="val-desc">Field value must begin with the given prefix.</span></div>
+      <div class="val-row"><span class="val-keyword">endsWith</span><span class="val-desc">Field value must end with the given suffix.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#c084fc"></span>Numeric Range</div>
+      <div class="val-row"><span class="val-keyword">greaterThan</span><span class="val-desc">Field value must be strictly greater than the given number.</span></div>
+      <div class="val-row"><span class="val-keyword">greaterThanOrEqual</span><span class="val-desc">Field value must be at or above the given threshold.</span></div>
+      <div class="val-row"><span class="val-keyword">lessThan</span><span class="val-desc">Field value must be strictly less than the given number.</span></div>
+      <div class="val-row"><span class="val-keyword">lessThanOrEqual</span><span class="val-desc">Field value must not exceed the given limit.</span></div>
+      <div class="val-row"><span class="val-keyword">greaterThanField</span><span class="val-desc">Field value must be greater than another field's value.</span></div>
+      <div class="val-row"><span class="val-keyword">lessThanField</span><span class="val-desc">Field value must be less than another field's value.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#fcd34d"></span>Boolean / Toggle</div>
+      <div class="val-row"><span class="val-keyword">isTrue</span><span class="val-desc">Toggle or checkbox must be checked.</span></div>
+      <div class="val-row"><span class="val-keyword">isFalse</span><span class="val-desc">Toggle or checkbox must be unchecked.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#f0abcb"></span>Selection Count (multiselect)</div>
+      <div class="val-row"><span class="val-keyword">hasAnySelected</span><span class="val-desc">At least one item must be selected.</span></div>
+      <div class="val-row"><span class="val-keyword">hasAllSelected</span><span class="val-desc">All available options must be selected.</span></div>
+      <div class="val-row"><span class="val-keyword">selectionCountEquals</span><span class="val-desc">Exactly N items must be selected.</span></div>
+      <div class="val-row"><span class="val-keyword">selectionCountMin</span><span class="val-desc">At least N items must be selected.</span></div>
+      <div class="val-row"><span class="val-keyword">selectionCountMax</span><span class="val-desc">At most N items may be selected.</span></div>
+    </div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#5eead4"></span>Logical Grouping (assert keys)</div>
+      <div class="val-row"><span class="val-keyword">all</span><span class="val-desc">Every condition in the array must pass (AND).</span></div>
+      <div class="val-row"><span class="val-keyword">any</span><span class="val-desc">At least one condition must pass (OR).</span></div>
+      <div class="val-row"><span class="val-keyword">none</span><span class="val-desc">No condition in the array may pass (NOR).</span></div>
+    </div>
 
-  <span class="key">"message"</span>: <span class="str">"Domain name is required for Join."</span>,
-  <span class="key">"errorTargets"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>]
-}</pre> -->
-      </div>
-
-      <div class="slabel">All supported validation operators</div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#fbbf78"></span>Presence / Emptiness</div>
-        <div class="val-row"><span class="val-keyword">isNotEmpty</span><span class="val-desc">Field must have a value.
-            Fails on null, empty string, empty array, or 0.</span></div>
-        <div class="val-row"><span class="val-keyword">isEmpty</span><span class="val-desc">Field must be empty. Useful
-            for mutual-exclusion checks at submit time.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#7cb9ff"></span>Equality &amp; Membership
-        </div>
-        <div class="val-row"><span class="val-keyword">equals</span><span class="val-desc">Field value must exactly
-            match the given constant.</span></div>
-        <div class="val-row"><span class="val-keyword">notEquals</span><span class="val-desc">Field value must not match
-            the given constant.</span></div>
-        <div class="val-row"><span class="val-keyword">equalsField</span><span class="val-desc">Field value must match
-            another field's value. Classic password-confirm check.</span></div>
-        <div class="val-row"><span class="val-keyword">in</span><span class="val-desc">Field value must be one of a
-            permitted set of values.</span></div>
-        <div class="val-row"><span class="val-keyword">notIn</span><span class="val-desc">Field value must not be any of
-            the given values.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#6ee7b7"></span>String Format</div>
-        <div class="val-row"><span class="val-keyword">matchesRegex</span><span class="val-desc">Field value must match
-            the given regex pattern. E.g. validate IP, domain, email.</span></div>
-        <div class="val-row"><span class="val-keyword">contains</span><span class="val-desc">Field value must contain
-            the given substring.</span></div>
-        <div class="val-row"><span class="val-keyword">notContains</span><span class="val-desc">Field value must not
-            contain the given substring.</span></div>
-        <div class="val-row"><span class="val-keyword">startsWith</span><span class="val-desc">Field value must begin
-            with the given prefix. Useful for URL or path checks.</span></div>
-        <div class="val-row"><span class="val-keyword">endsWith</span><span class="val-desc">Field value must end with
-            the given suffix.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#c084fc"></span>Numeric Range</div>
-        <div class="val-row"><span class="val-keyword">greaterThan</span><span class="val-desc">Field value must be
-            strictly greater than the given number.</span></div>
-        <div class="val-row"><span class="val-keyword">greaterThanOrEqual</span><span class="val-desc">Field value must
-            be at or above the given threshold.</span></div>
-        <div class="val-row"><span class="val-keyword">lessThan</span><span class="val-desc">Field value must be
-            strictly less than the given number.</span></div>
-        <div class="val-row"><span class="val-keyword">lessThanOrEqual</span><span class="val-desc">Field value must not
-            exceed the given limit. E.g. port ≤ 65535.</span></div>
-        <div class="val-row"><span class="val-keyword">greaterThanField</span><span class="val-desc">Field value must be
-            greater than another field's value. E.g. end date after start date.</span></div>
-        <div class="val-row"><span class="val-keyword">lessThanField</span><span class="val-desc">Field value must be
-            less than another field's value.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#fcd34d"></span>Boolean / Toggle</div>
-        <div class="val-row"><span class="val-keyword">isTrue</span><span class="val-desc">Toggle or checkbox must be
-            checked. E.g. user must accept terms before submitting.</span></div>
-        <div class="val-row"><span class="val-keyword">isFalse</span><span class="val-desc">Toggle or checkbox must be
-            unchecked. Prevents submission if a blocking flag is set.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#f0abcb"></span>Selection Count
-          (multiselect)</div>
-        <div class="val-row"><span class="val-keyword">hasAnySelected</span><span class="val-desc">At least one item
-            must be selected in the multiselect field.</span></div>
-        <div class="val-row"><span class="val-keyword">hasAllSelected</span><span class="val-desc">All available options
-            must be selected.</span></div>
-        <div class="val-row"><span class="val-keyword">selectionCountEquals</span><span class="val-desc">Exactly N items
-            must be selected.</span></div>
-        <div class="val-row"><span class="val-keyword">selectionCountMin</span><span class="val-desc">At least N items
-            must be selected.</span></div>
-        <div class="val-row"><span class="val-keyword">selectionCountMax</span><span class="val-desc">At most N items
-            may be selected.</span></div>
-      </div>
-
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#5eead4"></span>Logical Grouping (assert
-          keys)</div>
-        <div class="val-row"><span class="val-keyword">all</span><span class="val-desc">Every condition in the array
-            must pass (AND). All-or-nothing group validation.</span></div>
-        <div class="val-row"><span class="val-keyword">any</span><span class="val-desc">At least one condition must pass
-            (OR). At-least-one contact method pattern.</span></div>
-        <div class="val-row"><span class="val-keyword">none</span><span class="val-desc">No condition in the array may
-            pass (NOR). Mutual-exclusion at submit time.</span></div>
-      </div>
-
-      <div class="slabel" style="margin-top:8px">Examples</div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-valrules-ex" onclick="copyBlock('valrules-ex-pre','copy-valrules-ex')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="valrules-ex-pre"><span class="key">"validationRules"</span>: [
-
-  <!-- <span class="cmt">// 1. Conditional required group</span>
-  {
-    <span class="key">"id"</span>: <span class="str">"vr_join_credentials_required"</span>,
-    <span class="key">"description"</span>: <span class="str">"Join needs domain + credentials"</span>,
-    <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Join"</span> }] },
-    <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"RCF_DOMAIN_NAME"</span>,    <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> },
-      { <span class="key">"field"</span>: <span class="str">"RCF_ADMIN_NAME"</span>,     <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> },
-      { <span class="key">"field"</span>: <span class="str">"RCF_ADMIN_PASSWORD"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-    ]},
-    <span class="key">"message"</span>: <span class="str">"Domain, admin username and password are required for Join."</span>,
-    <span class="key">"errorTargets"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>, <span class="str">"RCF_ADMIN_PASSWORD"</span>]
-  }, -->
+    <div class="slabel" style="margin-top:8px">Examples</div>
+    <div class="code-wrap">
+      <button class="copy-btn" id="copy-valrules-ex" onclick="copyBlock('valrules-ex-pre','copy-valrules-ex')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
+      </button>
+      <pre id="valrules-ex-pre"><span class="key">"validationRules"</span>: [
 
   <span class="cmt">// 1. Cross-field equality (password confirm)</span>
   {
@@ -1103,29 +750,6 @@
     <span class="key">"message"</span>: <span class="str">"Passwords do not match."</span>,
     <span class="key">"errorTargets"</span>: [<span class="str">"CONFIRM_PASSWORD"</span>]
   },
-
-  <!-- <span class="cmt">// 3. Regex format check</span>
-  {
-    <span class="key">"id"</span>: <span class="str">"vr_domain_format"</span>,
-    <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_DOMAIN_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-    <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"RCF_DOMAIN_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"matchesRegex"</span>, <span class="key">"value"</span>: <span class="str">"^[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"</span> }
-    ]},
-    <span class="key">"message"</span>: <span class="str">"Enter a valid fully-qualified domain name."</span>,
-    <span class="key">"errorTargets"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>]
-  },
-
-  <span class="cmt">// 4. Numeric range</span>
-  {
-    <span class="key">"id"</span>: <span class="str">"vr_port_range"</span>,
-    <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"PORT"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-    <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"PORT"</span>, <span class="key">"operator"</span>: <span class="str">"greaterThanOrEqual"</span>, <span class="key">"value"</span>: <span class="num">1</span> },
-      { <span class="key">"field"</span>: <span class="str">"PORT"</span>, <span class="key">"operator"</span>: <span class="str">"lessThanOrEqual"</span>,    <span class="key">"value"</span>: <span class="num">65535</span> }
-    ]},
-    <span class="key">"message"</span>: <span class="str">"Port must be between 1 and 65535."</span>,
-    <span class="key">"errorTargets"</span>: [<span class="str">"PORT"</span>]
-  }, -->
 
   <span class="cmt">// 2. Cross-field date ordering</span>
   {
@@ -1150,630 +774,173 @@
     ]},
     <span class="key">"message"</span>: <span class="str">"At least one contact method (email or phone) is required."</span>,
     <span class="key">"errorTargets"</span>: [<span class="str">"EMAIL"</span>, <span class="str">"PHONE"</span>]
-  },
-
-  <!-- <span class="cmt">// 7. Mutual exclusion at submit</span>
-  {
-    <span class="key">"id"</span>: <span class="str">"vr_creds_mutually_exclusive"</span>,
-    <span class="key">"assert"</span>: { <span class="key">"none"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"USE_CURRENT_CREDS"</span>, <span class="key">"operator"</span>: <span class="str">"isTrue"</span> },
-      { <span class="key">"field"</span>: <span class="str">"USE_CUSTOM_CREDS"</span>,  <span class="key">"operator"</span>: <span class="str">"isTrue"</span> }
-    ]},
-    <span class="key">"message"</span>: <span class="str">"Select only one credential method."</span>,
-    <span class="key">"errorTargets"</span>: [<span class="str">"USE_CURRENT_CREDS"</span>, <span class="str">"USE_CUSTOM_CREDS"</span>]
-  },
-
-  <span class="cmt">// 8. Multiselect min-count</span>
-  {
-    <span class="key">"id"</span>: <span class="str">"vr_roles_minimum"</span>,
-    <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-      { <span class="key">"field"</span>: <span class="str">"ROLES"</span>, <span class="key">"operator"</span>: <span class="str">"selectionCountMin"</span>, <span class="key">"value"</span>: <span class="num">1</span> }
-    ]},
-    <span class="key">"message"</span>: <span class="str">"Select at least one role."</span>,
-    <span class="key">"errorTargets"</span>: [<span class="str">"ROLES"</span>]
-  } -->
+  }
 ]</pre>
-      </div>
     </div>
+  </div>
 
-    <!-- ══════════════════════════════════════════════
-       OPERATORS
-  ══════════════════════════════════════════════ -->
-    <div id="tab-operators" class="panel">
-      <div class="slabel">Condition operators</div>
-
-      <div class="op-section">
-        <div class="op-title">Equality</div>
-        <div class="op-grid"><span class="op-pill">equals</span><span class="op-pill">notEquals</span></div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">List membership</div>
-        <div class="op-grid"><span class="op-pill">in</span><span class="op-pill">notIn</span></div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">String</div>
-        <div class="op-grid">
-          <span class="op-pill">contains</span><span class="op-pill">notContains</span>
-          <span class="op-pill">startsWith</span><span class="op-pill">endsWith</span>
-          <span class="op-pill">matchesRegex</span>
-        </div>
-        <div class="op-note">matchesRegex — value is a regex pattern string</div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Emptiness</div>
-        <div class="op-grid"><span class="op-pill">isEmpty</span><span class="op-pill">isNotEmpty</span></div>
-        <div class="op-note">isEmpty matches null | "" | [] | 0</div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Boolean</div>
-        <div class="op-grid"><span class="op-pill">isTrue</span><span class="op-pill">isFalse</span></div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Numeric</div>
-        <div class="op-grid">
-          <span class="op-pill">greaterThan</span><span class="op-pill">greaterThanOrEqual</span>
-          <span class="op-pill">lessThan</span><span class="op-pill">lessThanOrEqual</span>
-        </div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Cross-field comparison</div>
-        <div class="op-grid">
-          <span class="op-pill">equalsField</span><span class="op-pill">notEqualsField</span>
-          <span class="op-pill">greaterThanField</span><span class="op-pill">lessThanField</span>
-        </div>
-        <div class="op-note">value is the id of another field</div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Change detection</div>
-        <div class="op-grid"><span class="op-pill">changed</span></div>
-        <div class="op-note">fired ifever this field's value changes</div>
-      </div>
-      <div class="op-section">
-        <div class="op-title">Selection count (multiselect)</div>
-        <div class="op-grid">
-          <span class="op-pill">hasAnySelected</span><span class="op-pill">hasAllSelected</span>
-          <span class="op-pill">selectionCountEquals</span>
-          <span class="op-pill">selectionCountMin</span><span class="op-pill">selectionCountMax</span>
-        </div>
-      </div>
-      <!-- <div class="op-section">
-        <div class="op-title">Context (device / user)</div>
-        <div class="op-grid">
-          <span class="op-pill context">device.platform</span>
-          <span class="op-pill context">device.azureAdJoined</span>
-          <span class="op-pill context">user.role</span>
-        </div>
-        <div class="op-note">Uses "context" key instead of "field" — resolved at render time</div>
-      </div> -->
-
-      <!-- <div class="code-wrap" style="margin-top:20px">
-        <pre><span class="cmt">// Context condition example</span>
-{ <span class="key">"context"</span>: <span class="str">"device.platform"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Windows"</span> }
-{ <span class="key">"context"</span>: <span class="str">"device.azureAdJoined"</span>, <span class="key">"operator"</span>: <span class="str">"isTrue"</span> }
-{ <span class="key">"context"</span>: <span class="str">"user.role"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"admin"</span>, <span class="str">"superadmin"</span>] }</pre>
-      </div> -->
+  <!-- ══ OPERATORS ══ -->
+  <div id="tab-operators" class="panel">
+    <div class="slabel">Condition operators</div>
+    <div class="op-section"><div class="op-title">Equality</div><div class="op-grid"><span class="op-pill">equals</span><span class="op-pill">notEquals</span></div></div>
+    <div class="op-section"><div class="op-title">List membership</div><div class="op-grid"><span class="op-pill">in</span><span class="op-pill">notIn</span></div></div>
+    <div class="op-section">
+      <div class="op-title">String</div>
+      <div class="op-grid"><span class="op-pill">contains</span><span class="op-pill">notContains</span><span class="op-pill">startsWith</span><span class="op-pill">endsWith</span><span class="op-pill">matchesRegex</span></div>
+      <div class="op-note">matchesRegex — value is a regex pattern string</div>
     </div>
-
-    <!-- ══════════════════════════════════════════════
-       PATTERNS
-  ══════════════════════════════════════════════ -->
-    <div id="tab-patterns" class="panel">
-      <div class="slabel">Common implementation patterns</div>
-      <div class="pattern-nav" id="pat-nav"></div>
-      <div id="pattern-blocks"></div>
+    <div class="op-section">
+      <div class="op-title">Emptiness</div>
+      <div class="op-grid"><span class="op-pill">isEmpty</span><span class="op-pill">isNotEmpty</span></div>
+      <div class="op-note">isEmpty matches null | "" | [] | 0</div>
     </div>
-
-    <!-- ══════════════════════════════════════════════
-       CONTEXT RULES
-  ══════════════════════════════════════════════ -->
-    <div id="tab-context" class="panel">
-      <div class="slabel">Platform / device context conditions</div>
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-ctx" onclick="copyBlock('ctx-pre','copy-ctx')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="ctx-pre"><span class="cmt">// Use "context" key instead of "field"</span>
-<span class="cmt">// Backend resolves device/user context at render time</span>
-
-<span class="cmt">// ── OS platform condition ──────────────────────</span>
-{
-  <span class="key">"id"</span>: <span class="str">"show_only_on_windows"</span>, <span class="key">"priority"</span>: <span class="num">120</span>,
-  <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-    { <span class="key">"context"</span>: <span class="str">"device.platform"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Windows"</span> }
-  ]},
-  <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"WINDOWS_ONLY_FIELD"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
-  <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"WINDOWS_ONLY_FIELD"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
-},
-
-<span class="cmt">// ── Azure AD joined condition ──────────────────</span>
-{
-  <span class="key">"id"</span>: <span class="str">"disable_join_if_already_joined"</span>, <span class="key">"priority"</span>: <span class="num">120</span>,
-  <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-    { <span class="key">"context"</span>: <span class="str">"device.azureAdJoined"</span>, <span class="key">"operator"</span>: <span class="str">"isTrue"</span> }
-  ]},
-  <span class="key">"then"</span>: [
-    { <span class="key">"type"</span>: <span class="str">"setEnabled"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_ACTION_JOIN_OPTION"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
-    { <span class="key">"type"</span>: <span class="str">"setError"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_ACTION"</span>], <span class="key">"value"</span>: <span class="str">"Device is already joined to Azure AD."</span> }
-  ]
-},
-
-<span class="cmt">// ── Role-based visibility ──────────────────────</span>
-{
-  <span class="key">"id"</span>: <span class="str">"advanced_settings_admin_only"</span>, <span class="key">"priority"</span>: <span class="num">120</span>,
-  <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-    { <span class="key">"context"</span>: <span class="str">"user.role"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"admin"</span>, <span class="str">"superadmin"</span>] }
-  ]},
-  <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"ADVANCED_SECTION_FIELD"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
-  <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"ADVANCED_SECTION_FIELD"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
-},
-
-<span class="cmt">// ── Mixed: field + context condition ──────────</span>
-{
-  <span class="key">"id"</span>: <span class="str">"require_ou_on_windows_domain_join"</span>, <span class="key">"priority"</span>: <span class="num">90</span>,
-  <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-    { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Join"</span> },
-    { <span class="key">"context"</span>: <span class="str">"device.platform"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Windows"</span> }
-  ]},
-  <span class="key">"then"</span>: [
-    { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"OU_PATH"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
-    { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"OU_PATH"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
-  ],
-  <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"OU_PATH"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
-}</pre>
-      </div>
+    <div class="op-section"><div class="op-title">Boolean</div><div class="op-grid"><span class="op-pill">isTrue</span><span class="op-pill">isFalse</span></div></div>
+    <div class="op-section"><div class="op-title">Numeric</div><div class="op-grid"><span class="op-pill">greaterThan</span><span class="op-pill">greaterThanOrEqual</span><span class="op-pill">lessThan</span><span class="op-pill">lessThanOrEqual</span></div></div>
+    <div class="op-section">
+      <div class="op-title">Cross-field comparison</div>
+      <div class="op-grid"><span class="op-pill">equalsField</span><span class="op-pill">notEqualsField</span><span class="op-pill">greaterThanField</span><span class="op-pill">lessThanField</span></div>
+      <div class="op-note">value is the id of another field</div>
     </div>
+    <div class="op-section">
+      <div class="op-title">Change detection</div>
+      <div class="op-grid"><span class="op-pill">changed</span></div>
+      <div class="op-note">fired whenever this field's value changes</div>
+    </div>
+    <div class="op-section">
+      <div class="op-title">Selection count (multiselect)</div>
+      <div class="op-grid"><span class="op-pill">hasAnySelected</span><span class="op-pill">hasAllSelected</span><span class="op-pill">selectionCountEquals</span><span class="op-pill">selectionCountMin</span><span class="op-pill">selectionCountMax</span></div>
+    </div>
+  </div>
 
-    <!-- ══════════════════════════════════════════════
-       REGISTRY REMOTE COMMAND TEMPLATE
-  ══════════════════════════════════════════════ -->
-    <div id="tab-registry" class="panel">
-      <div class="slabel">Registry Manager — Full Command Template</div>
-      <p class="info-banner">
-        Complete JSON template for a Registry Manager remote command. Supports four actions: <code>Create Key</code>,
-        <code>Delete Key</code>, <code>Write Value</code>, <code>Delete Value</code> — across
-        <code>HKEY_LOCAL_MACHINE</code> and <code>HKEY_CURRENT_USER</code>. Includes all dependency rules (visibility,
-        required, value-type/name/data toggles) and validation rules.
-      </p>
+  <!-- ══ PATTERNS ══ -->
+  <div id="tab-patterns" class="panel">
+    <div class="slabel">Common implementation patterns</div>
+    <div class="pattern-nav" id="pat-nav"></div>
+    <div id="pattern-blocks"></div>
+  </div>
 
-      <div class="code-wrap">
-        <button class="copy-btn" id="copy-reg" onclick="copyBlock('reg-pre','copy-reg')">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="5" y="5" width="9" height="9" rx="1.5" />
-            <path d="M3 11V3a1 1 0 011-1h8" />
-          </svg>
-          Copy
-        </button>
-        <pre id="reg-pre" style="font-size:12px">{
-  <span class="cmt">// ══════════════════════════════════════════════════════
-  // PROPERTIES
-  // ══════════════════════════════════════════════════════</span>
+  <!-- ══ REGISTRY ══ -->
+  <div id="tab-registry" class="panel">
+    <div class="slabel">Registry Manager — Full Command Template</div>
+    <p class="info-banner">
+      Complete JSON template for a Registry Manager remote command. Supports four actions: <code>Create Key</code>, <code>Delete Key</code>, <code>Write Value</code>, <code>Delete Value</code> — across <code>HKEY_LOCAL_MACHINE</code> and <code>HKEY_CURRENT_USER</code>.
+    </p>
+    <div class="code-wrap">
+      <button class="copy-btn" id="copy-reg" onclick="copyBlock('reg-pre','copy-reg')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
+      </button>
+      <pre id="reg-pre" style="font-size:12px">{
   <span class="key">"properties"</span>: {
     <span class="key">"id"</span>: <span class="str">"RC_REGISTRY_MANAGER"</span>,
     <span class="key">"title"</span>: <span class="str">"Registry Manager"</span>,
-    <span class="key">"description"</span>: <span class="str">"Create/Delete registry keys and Write/Delete registry values for HKLM and HKCU."</span>,
-    <span class="key">"commandtype"</span>: <span class="str">"PowerShell"</span>,
-    <span class="key">"identity"</span>: {
-      <span class="key">"publisher"</span>: <span class="str">"Promobi Technologies"</span>,
-      <span class="key">"version"</span>: <span class="str">"1.0"</span>
-    }
+    <span class="key">"commandtype"</span>: <span class="str">"PowerShell"</span>
   },
-
-  <span class="cmt">// ══════════════════════════════════════════════════════
-  // FIELDS
-  // ══════════════════════════════════════════════════════</span>
   <span class="key">"fields"</span>: [
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_ACTION"</span>,
-      <span class="key">"label"</span>: <span class="str">"Action"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Select the registry operation to perform."</span>,
-      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"list"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>, <span class="str">"Write Value"</span>, <span class="str">"Delete Value"</span>],
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">true</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">true</span>,
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Action is required."</span>
-    },
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_HIVE"</span>,
-      <span class="key">"label"</span>: <span class="str">"Registry Hive"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Select the root registry hive."</span>,
-      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"list"</span>: [<span class="str">"HKEY_LOCAL_MACHINE"</span>, <span class="str">"HKEY_CURRENT_USER"</span>],
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">false</span>,  <span class="cmt">// shown by dependency rule once action is selected</span>
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Registry hive is required."</span>
-    },
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_KEY_PATH"</span>,
-      <span class="key">"label"</span>: <span class="str">"Registry Key Path"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Path relative to the selected hive. Example: SOFTWARE\\MyCompany\\MyApp"</span>,
-      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. SOFTWARE\\MyCompany\\MyApp"</span>,
-      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">false</span>,  <span class="cmt">// shown by dependency rule once action is selected</span>
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Registry key path is required."</span>,
-      <span class="key">"validators"</span>: [
-        {
-          <span class="key">"type"</span>: <span class="str">"regex"</span>,
-          <span class="key">"pattern"</span>: <span class="str">"^[A-Za-z0-9_\\\\\\-\\.\\s]+$"</span>,
-          <span class="key">"message"</span>: <span class="str">"Key path may only contain letters, numbers, underscores, hyphens, dots, and backslashes."</span>
-        }
-      ]
-    },
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_NAME"</span>,
-      <span class="key">"label"</span>: <span class="str">"Value Name"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Registry value name. Required for Write Value and Delete Value actions."</span>,
-      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. AppMode"</span>,
-      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">false</span>,  <span class="cmt">// shown for Write Value and Delete Value</span>
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value name is required for this action."</span>
-    },
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_TYPE"</span>,
-      <span class="key">"label"</span>: <span class="str">"Value Type"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Data type for the registry value. Required for Write Value action only."</span>,
-      <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"list"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>],
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">"String"</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">false</span>,  <span class="cmt">// shown only for Write Value</span>
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value type is required for Write Value."</span>
-    },
-    {
-      <span class="key">"id"</span>: <span class="str">"RCF_VALUE_DATA"</span>,
-      <span class="key">"label"</span>: <span class="str">"Value Data"</span>,
-      <span class="key">"infotext"</span>: <span class="str">"Data to write for the registry value. Required for Write Value action only."</span>,
-      <span class="key">"placeholdermask"</span>: <span class="str">"e.g. 1"</span>,
-      <span class="key">"controltype"</span>: <span class="str">"text"</span>,
-      <span class="key">"datatype"</span>: <span class="str">"String"</span>,
-      <span class="key">"value"</span>: <span class="str">""</span>,
-      <span class="key">"defaultvalue"</span>: <span class="str">""</span>,
-      <span class="key">"isrequired"</span>: <span class="kw">false</span>,
-      <span class="key">"isvisible"</span>: <span class="kw">false</span>,  <span class="cmt">// shown only for Write Value</span>
-      <span class="key">"isenabled"</span>: <span class="kw">true</span>,
-      <span class="key">"emptyerrormsg"</span>: <span class="str">"Value data is required for Write Value."</span>
-    }
+    { <span class="key">"id"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"label"</span>: <span class="str">"Action"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>, <span class="str">"Write Value"</span>, <span class="str">"Delete Value"</span>], <span class="key">"isrequired"</span>: <span class="kw">true</span>, <span class="key">"isvisible"</span>: <span class="kw">true</span> },
+    { <span class="key">"id"</span>: <span class="str">"RCF_HIVE"</span>, <span class="key">"label"</span>: <span class="str">"Registry Hive"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"HKEY_LOCAL_MACHINE"</span>, <span class="str">"HKEY_CURRENT_USER"</span>], <span class="key">"isvisible"</span>: <span class="kw">false</span> },
+    { <span class="key">"id"</span>: <span class="str">"RCF_KEY_PATH"</span>, <span class="key">"label"</span>: <span class="str">"Registry Key Path"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> },
+    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_NAME"</span>, <span class="key">"label"</span>: <span class="str">"Value Name"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> },
+    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"label"</span>: <span class="str">"Value Type"</span>, <span class="key">"controltype"</span>: <span class="str">"dropdown"</span>, <span class="key">"list"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>], <span class="key">"isvisible"</span>: <span class="kw">false</span> },
+    { <span class="key">"id"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"label"</span>: <span class="str">"Value Data"</span>, <span class="key">"controltype"</span>: <span class="str">"text"</span>, <span class="key">"isvisible"</span>: <span class="kw">false</span> }
   ],
-
-  <span class="cmt">// ══════════════════════════════════════════════════════
-  // DEPENDENCY RULES
-  // Evaluated on every field change to control UI state.
-  // Priority: higher number = evaluated first.
-  // ══════════════════════════════════════════════════════</span>
   <span class="key">"dependencyRules"</span>: [
-
-    <span class="cmt">// ── Rule 1: Reset all dependent fields if Action changes ─────</span>
-    <span class="cmt">// Prevents stale values from a previous action carrying over.</span>
-    <span class="cmt">// Uses "changed" operator so it fires only on an actual user change,</span>
-    <span class="cmt">// not on every re-evaluation — avoids clearing fields the user is editing.</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"dr_reset_on_action_change"</span>,
-      <span class="key">"priority"</span>: <span class="num">200</span>,
-      <span class="key">"description"</span>: <span class="str">"Clear all dependent fields ifever Action changes"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"changed"</span> }] },
-      <span class="key">"then"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>] }
-      ]
-    },
-
-    <!-- <span class="cmt">// ── Rule 2: Show Hive + Key Path as soon as any Action is selected ─</span> -->
-    <!-- {
-      <span class="key">"id"</span>: <span class="str">"dr_show_hive_keypath_if_action_selected"</span>,
-      <span class="key">"priority"</span>: <span class="num">150</span>,
-      <span class="key">"description"</span>: <span class="str">"Hive and Key Path are needed for all four actions"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-      <span class="key">"then"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
-      ],
-      <span class="key">"else"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
-      ]
-    }, -->
-
-    <span class="cmt">// ── Rule 3: Write Value — show Value Name, Type, and Data ──────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"dr_write_value_fields"</span>,
-      <span class="key">"priority"</span>: <span class="num">120</span>,
-      <span class="key">"description"</span>: <span class="str">"Show Value Name, Type, and Data only for Write Value action"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> }] },
-      <span class="key">"then"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
-      ],
-      <span class="key">"else"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
-      ]
-    },
-
-    <span class="cmt">// ── Rule 4: Delete Value — show Value Name only ────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"dr_delete_value_fields"</span>,
-      <span class="key">"priority"</span>: <span class="num">110</span>,
-      <span class="key">"description"</span>: <span class="str">"Show Value Name only for Delete Value action"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Delete Value"</span> }] },
-      <span class="key">"then"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }
-      ],
-      <span class="key">"else"</span>: [
-        <span class="cmt">// Only hides Value Name if Write Value is also not selected.</span>
-        <span class="cmt">// Rule 3 has higher priority and wins if action is "Write Value".</span>
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
-      ]
-    },
-
-    <span class="cmt">// ── Rule 5: Create Key / Delete Key — hide all value fields ────</span>
-    <span class="cmt">// NOTE: No clearValue here. Clearing is handled exclusively by Rule 1</span>
-    <span class="cmt">// (the "changed" rule) so that typing in RCF_VALUE_DATA is never</span>
-    <span class="cmt">// interrupted mid-input by a re-evaluation of this rule.</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"dr_key_only_actions_hide_value_fields"</span>,
-      <span class="key">"priority"</span>: <span class="num">90</span>,
-      <span class="key">"description"</span>: <span class="str">"Create Key and Delete Key do not need any value fields"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>] }
-      ]},
-      <span class="key">"then"</span>: [
-        { <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> },
-        { <span class="key">"type"</span>: <span class="str">"setRequired"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }
-      ]
-    }
+    { <span class="key">"id"</span>: <span class="str">"dr_reset_on_action_change"</span>, <span class="key">"priority"</span>: <span class="num">200</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"changed"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_HIVE"</span>, <span class="str">"RCF_KEY_PATH"</span>, <span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>] }] },
+    { <span class="key">"id"</span>: <span class="str">"dr_write_value_fields"</span>, <span class="key">"priority"</span>: <span class="num">120</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }], <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }] },
+    { <span class="key">"id"</span>: <span class="str">"dr_delete_value_fields"</span>, <span class="key">"priority"</span>: <span class="num">110</span>, <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Delete Value"</span> }] }, <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }], <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_VALUE_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }] }
   ],
-
-  <span class="cmt">// ══════════════════════════════════════════════════════
-  // VALIDATION RULES
-  // Run at form submit only. Backend can reuse these.
-  // ══════════════════════════════════════════════════════</span>
-  <span class="key">"validationRules"</span>: [
-
-    <span class="cmt">// ── VR 1: Action is always required ───────────────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_action_required"</span>,
-      <span class="key">"description"</span>: <span class="str">"Action must always be selected"</span>,
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"An action must be selected."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_ACTION"</span>]
-    },
-
-    <span class="cmt">// ── VR 2: Hive must be a valid value ──────────────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_hive_required"</span>,
-      <span class="key">"description"</span>: <span class="str">"Hive is required once any action is chosen"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_HIVE"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Registry hive is required."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_HIVE"</span>]
-    },
-
-    <span class="cmt">// ── VR 3: Key Path required for all actions ───────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_keypath_required"</span>,
-      <span class="key">"description"</span>: <span class="str">"Key Path is required once any action is chosen"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_KEY_PATH"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Registry key path is required."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_KEY_PATH"</span>]
-    },
-
-    <span class="cmt">// ── VR 4: Key path format check ───────────────────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_keypath_format"</span>,
-      <span class="key">"description"</span>: <span class="str">"Key path must only contain valid registry path characters"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_KEY_PATH"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_KEY_PATH"</span>, <span class="key">"operator"</span>: <span class="str">"matchesRegex"</span>, <span class="key">"value"</span>: <span class="str">"^[A-Za-z0-9_\\\\\\-\\.\\s]+$"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Key path contains invalid characters. Use letters, numbers, backslashes, underscores, hyphens, and dots only."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_KEY_PATH"</span>]
-    },
-
-    <span class="cmt">// ── VR 5: Write Value — all three value fields required ────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_write_value_fields_required"</span>,
-      <span class="key">"description"</span>: <span class="str">"Write Value needs Value Name, Type, and Data"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> }] },
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Value Name, Value Type, and Value Data are all required for Write Value."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_TYPE"</span>, <span class="str">"RCF_VALUE_DATA"</span>]
-    },
-
-    <span class="cmt">// ── VR 6: Write Value — Value Type must be a valid registry type</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_write_value_type_valid"</span>,
-      <span class="key">"description"</span>: <span class="str">"Value Type must be one of the supported registry data types"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>,     <span class="key">"operator"</span>: <span class="str">"equals"</span>,    <span class="key">"value"</span>: <span class="str">"Write Value"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"String"</span>, <span class="str">"DWord"</span>, <span class="str">"QWord"</span>, <span class="str">"ExpandString"</span>, <span class="str">"MultiString"</span>, <span class="str">"Binary"</span>] }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Value Type must be one of: String, DWord, QWord, ExpandString, MultiString, Binary."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_TYPE"</span>]
-    },
-
-    <span class="cmt">// ── VR 7: Write Value — DWord must be a valid 32-bit integer ──</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_write_value_dword_format"</span>,
-      <span class="key">"description"</span>: <span class="str">"DWord value must be a decimal or hex integer"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>,     <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"DWord"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"matchesRegex"</span>, <span class="key">"value"</span>: <span class="str">"^(0x[0-9A-Fa-f]+|[0-9]+)$"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"DWord value must be a decimal integer (e.g. 1) or hex (e.g. 0x1A)."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_DATA"</span>]
-    },
-
-    <span class="cmt">// ── VR 8: Write Value — QWord must be a valid 64-bit integer ──</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_write_value_qword_format"</span>,
-      <span class="key">"description"</span>: <span class="str">"QWord value must be a decimal or hex integer"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>,     <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"QWord"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"matchesRegex"</span>, <span class="key">"value"</span>: <span class="str">"^(0x[0-9A-Fa-f]+|[0-9]+)$"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"QWord value must be a decimal integer (e.g. 1000000000) or hex (e.g. 0x3B9ACA00)."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_DATA"</span>]
-    },
-
-    <span class="cmt">// ── VR 9: Write Value — Binary must be valid hex pairs ─────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_write_value_binary_format"</span>,
-      <span class="key">"description"</span>: <span class="str">"Binary value must be space-separated hex byte pairs"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>,     <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Write Value"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_TYPE"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Binary"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"matchesRegex"</span>, <span class="key">"value"</span>: <span class="str">"^([0-9A-Fa-f]{2})(\\s[0-9A-Fa-f]{2})*$"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Binary value must be space-separated hex byte pairs (e.g. 01 AB FF)."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_DATA"</span>]
-    },
-
-    <span class="cmt">// ── VR 10: Delete Value — Value Name required ──────────────────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_delete_value_name_required"</span>,
-      <span class="key">"description"</span>: <span class="str">"Delete Value needs a Value Name to target"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Delete Value"</span> }] },
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Value Name is required for Delete Value."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_NAME"</span>]
-    },
-
-    <span class="cmt">// ── VR 11: Create/Delete Key — value fields must be empty ──────</span>
-    {
-      <span class="key">"id"</span>: <span class="str">"vr_key_actions_no_value_fields"</span>,
-      <span class="key">"description"</span>: <span class="str">"Create Key and Delete Key must not have value fields set"</span>,
-      <span class="key">"if"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"in"</span>, <span class="key">"value"</span>: [<span class="str">"Create Key"</span>, <span class="str">"Delete Key"</span>] }
-      ]},
-      <span class="key">"assert"</span>: { <span class="key">"all"</span>: [
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_NAME"</span>, <span class="key">"operator"</span>: <span class="str">"isEmpty"</span> },
-        { <span class="key">"field"</span>: <span class="str">"RCF_VALUE_DATA"</span>, <span class="key">"operator"</span>: <span class="str">"isEmpty"</span> }
-      ]},
-      <span class="key">"message"</span>: <span class="str">"Value Name and Value Data must not be set for Create Key or Delete Key actions."</span>,
-      <span class="key">"errorTargets"</span>: [<span class="str">"RCF_VALUE_NAME"</span>, <span class="str">"RCF_VALUE_DATA"</span>]
-    }
-  ],
-
-  <span class="cmt">// ══════════════════════════════════════════════════════
-  // CONTENT
-  // Base64-encoded PowerShell script.
-  // Parameters are injected from field values by the runner.
-  // ══════════════════════════════════════════════════════</span>
-  <span class="key">"content"</span>: {
-    <span class="key">"script"</span>: <span class="str">"&lt;base64-encoded-powershell-script&gt;"</span>,
-    <span class="key">"encoding"</span>: <span class="str">"base64"</span>
-  }
+  <span class="key">"content"</span>: { <span class="key">"script"</span>: <span class="str">"&lt;base64-encoded-powershell-script&gt;"</span>, <span class="key">"encoding"</span>: <span class="str">"base64"</span> }
 }</pre>
-      </div>
-
-      <div class="slabel">Action → field visibility matrix</div>
-      <div class="action-group">
-        <div class="action-group-header"><span class="dot" style="background:#a5b4fc"></span>Which fields are shown /
-          required per action</div>
-        <div class="action-row">
-          <span class="action-type" style="min-width:160px;">Create Key</span>
-          <span class="action-desc"><code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · Value
-            Name/Type/Data hidden</span>
-        </div>
-        <div class="action-row">
-          <span class="action-type" style="min-width:160px;">Delete Key</span>
-          <span class="action-desc"><code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · Value
-            Name/Type/Data hidden</span>
-        </div>
-        <div class="action-row">
-          <span class="action-type" style="min-width:160px;">Write Value</span>
-          <span class="action-desc"><code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_NAME</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_TYPE</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_DATA</code> ✓</span>
-        </div>
-        <div class="action-row">
-          <span class="action-type" style="min-width:160px;">Delete Value</span>
-          <span class="action-desc"><code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · <code
-              style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_NAME</code> ✓ ·
-            Type/Data hidden</span>
-        </div>
-      </div>
     </div>
 
-  </div><!-- /shell -->
+    <div class="slabel">Action → field visibility matrix</div>
+    <div class="action-group">
+      <div class="action-group-header"><span class="dot" style="background:#a5b4fc"></span>Which fields are shown / required per action</div>
+      <div class="action-row"><span class="action-type" style="min-width:160px;">Create Key</span><span class="action-desc"><code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · Value Name/Type/Data hidden</span></div>
+      <div class="action-row"><span class="action-type" style="min-width:160px;">Delete Key</span><span class="action-desc"><code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · Value Name/Type/Data hidden</span></div>
+      <div class="action-row"><span class="action-type" style="min-width:160px;">Write Value</span><span class="action-desc"><code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_NAME</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_TYPE</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_DATA</code> ✓</span></div>
+      <div class="action-row"><span class="action-type" style="min-width:160px;">Delete Value</span><span class="action-desc"><code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_HIVE</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_KEY_PATH</code> ✓ · <code style="font-family:var(--font-code);font-size:11px;color:var(--syn-key)">RCF_VALUE_NAME</code> ✓ · Type/Data hidden</span></div>
+    </div>
+  </div>
 
-  <script>
-    const patterns = [
-      {
-        title: "1 · Visibility (A)",
-        explanation: "Shows or hides a field based on another field's value. <code>RCF_DOMAIN_NAME</code> is only visible if <code>RCF_ACTION</code> equals <code>\"Join\"</code> — otherwise it's hidden.",
-        code: `{
+</div><!-- /shell -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     RULE ENGINE MODAL
+═══════════════════════════════════════════════════ -->
+<div class="re-overlay" id="re-overlay" onclick="handleOverlayClick(event)">
+  <div class="re-modal" id="re-modal">
+
+    <div class="re-topbar">
+      <div class="re-logo">⚡ Rule Engine</div>
+      <div class="re-sub">JSON → Live UI with Dependency Rules</div>
+      <button class="re-close-btn" onclick="closeRuleEngine()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/>
+        </svg>
+        Close
+      </button>
+    </div>
+
+    <div class="re-workspace">
+
+      <!-- LEFT: JSON editor -->
+      <div class="re-panel">
+        <div class="re-panel-header">
+          <div class="re-dot re-dot-blue"></div>
+          <span class="re-panel-title">schema.json</span>
+          <div class="re-panel-actions">
+            <button class="re-btn re-btn-primary" onclick="reApplyJSON()">▶ Apply</button>
+          </div>
+        </div>
+        <textarea id="re-json-editor" spellcheck="false" oninput="reOnEditorInput()"></textarea>
+        <div id="re-error-bar" class="re-error-bar"></div>
+      </div>
+
+      <!-- RIGHT: Live preview -->
+      <div class="re-preview-panel">
+        <div class="re-panel-header">
+          <div class="re-dot re-dot-green"></div>
+          <span class="re-panel-title">Live Preview</span>
+        </div>
+        <div class="re-preview-scroll">
+          <div class="re-form-container" id="re-form-container">
+            <div class="re-empty-state">
+              <div class="icon">📋</div>
+              Click <strong>▶ Apply</strong> to render your form.
+            </div>
+          </div>
+        </div>
+        <div class="re-rules-log">
+          <div class="re-rules-log-title">🔧 Rule Activity</div>
+          <div id="re-rules-log-body"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+  /* ─────────────────────────────────────────────────────
+     SCHEMA PAGE: tab switching, patterns, copy
+  ───────────────────────────────────────────────────── */
+  const patterns = [
+    {
+      title: "1 · Visibility (A)",
+      explanation: "Shows or hides a field based on another field's value. <code>RCF_DOMAIN_NAME</code> is only visible if <code>RCF_ACTION</code> equals <code>\"Join\"</code> — otherwise it's hidden.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p1_visibility"</span>, <span class="key">"priority"</span>: <span class="num">100</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Join"</span> }] },
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
   <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"setVisibility"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>], <span class="key">"value"</span>: <span class="kw">false</span> }]
 }`
-      },
-      {
-        title: "2 · Enable child (B)",
-        explanation: "Keeps a field visible but interactive only if a parent has a value. <code>MODEL</code> stays disabled (and cleared) until <code>VENDOR</code> is filled in.",
-        code: `{
+    },
+    {
+      title: "2 · Enable child (B)",
+      explanation: "Keeps a field visible but interactive only if a parent has a value. <code>MODEL</code> stays disabled (and cleared) until <code>VENDOR</code> is filled in.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p2_enable_child"</span>, <span class="key">"priority"</span>: <span class="num">100</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"VENDOR"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> }] },
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setEnabled"</span>, <span class="key">"target"</span>: [<span class="str">"MODEL"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
@@ -1782,11 +949,11 @@
     { <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"MODEL"</span>] }
   ]
 }`
-      },
-      {
-        title: "3 · Conditional required (C)",
-        explanation: "Makes a field mandatory only under certain conditions. <code>RCF_RESTART_REASON</code> becomes required if the restart toggle is on — and is cleared if off.",
-        code: `{
+    },
+    {
+      title: "3 · Conditional required (C)",
+      explanation: "Makes a field mandatory only under certain conditions. <code>RCF_RESTART_REASON</code> becomes required if the restart toggle is on.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p3_conditional_required"</span>, <span class="key">"priority"</span>: <span class="num">90</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_RESTART_DEVICE"</span>, <span class="key">"operator"</span>: <span class="str">"isTrue"</span> }] },
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setRequired"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_RESTART_REASON"</span>], <span class="key">"value"</span>: <span class="kw">true</span> }],
@@ -1795,11 +962,11 @@
     { <span class="key">"type"</span>: <span class="str">"clearValue"</span>,   <span class="key">"target"</span>: [<span class="str">"RCF_RESTART_REASON"</span>] }
   ]
 }`
-      },
-      {
-        title: "4 · Mutual exclusion (F)",
-        explanation: "Prevents two toggles from being active simultaneously. If both are true, both fields get an inline error. The error clears if only one remains selected.",
-        code: `{
+    },
+    {
+      title: "4 · Mutual exclusion (F)",
+      explanation: "Prevents two toggles from being active simultaneously. If both are true, both fields get an inline error.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p4_mutual_exclusion"</span>, <span class="key">"priority"</span>: <span class="num">80</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [
     { <span class="key">"field"</span>: <span class="str">"USE_CURRENT_CREDS"</span>, <span class="key">"operator"</span>: <span class="str">"isTrue"</span> },
@@ -1808,11 +975,11 @@
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setError"</span>, <span class="key">"target"</span>: [<span class="str">"USE_CURRENT_CREDS"</span>, <span class="str">"USE_CUSTOM_CREDS"</span>], <span class="key">"value"</span>: <span class="str">"Only one option can be selected."</span> }],
   <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearError"</span>, <span class="key">"target"</span>: [<span class="str">"USE_CURRENT_CREDS"</span>, <span class="str">"USE_CUSTOM_CREDS"</span>] }]
 }`
-      },
-      {
-        title: "5 · At-least-one (E)",
-        explanation: "Ensures at least one of a group is filled. If both <code>EMAIL</code> and <code>PHONE</code> are empty, both get an error. Clears as soon as either has a value.",
-        code: `{
+    },
+    {
+      title: "5 · At-least-one (E)",
+      explanation: "Ensures at least one of a group is filled. If both <code>EMAIL</code> and <code>PHONE</code> are empty, both get an error.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p5_at_least_one"</span>, <span class="key">"priority"</span>: <span class="num">70</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [
     { <span class="key">"field"</span>: <span class="str">"EMAIL"</span>, <span class="key">"operator"</span>: <span class="str">"isEmpty"</span> },
@@ -1821,11 +988,11 @@
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setError"</span>, <span class="key">"target"</span>: [<span class="str">"EMAIL"</span>, <span class="str">"PHONE"</span>], <span class="key">"value"</span>: <span class="str">"At least one contact method is required."</span> }],
   <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearError"</span>, <span class="key">"target"</span>: [<span class="str">"EMAIL"</span>, <span class="str">"PHONE"</span>] }]
 }`
-      },
-      {
-        title: "6 · Dynamic options (H)",
-        explanation: "Changes the choices in a dropdown based on another field. if <code>VENDOR</code> is <code>\"Dell\"</code>, <code>MODEL</code> gets Dell-specific options. Stale values are cleared on every change.",
-        code: `{
+    },
+    {
+      title: "6 · Dynamic options (H)",
+      explanation: "Changes the choices in a dropdown based on another field. If <code>VENDOR</code> is <code>\"Dell\"</code>, <code>MODEL</code> gets Dell-specific options.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p6_dynamic_options"</span>, <span class="key">"priority"</span>: <span class="num">100</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"VENDOR"</span>, <span class="key">"operator"</span>: <span class="str">"equals"</span>, <span class="key">"value"</span>: <span class="str">"Dell"</span> }] },
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setOptions"</span>, <span class="key">"target"</span>: [<span class="str">"MODEL"</span>], <span class="key">"value"</span>: [<span class="str">"Latitude"</span>, <span class="str">"OptiPlex"</span>, <span class="str">"Precision"</span>] }],
@@ -1834,11 +1001,11 @@
     { <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"MODEL"</span>] }
   ]
 }`
-      },
-      {
-        title: "7 · Cross-field date (E)",
-        explanation: "Validates that one date is logically consistent with another. If <code>END_DATE</code> is earlier than <code>START_DATE</code>, an inline error appears. Clears once the date is valid.",
-        code: `{
+    },
+    {
+      title: "7 · Cross-field date (E)",
+      explanation: "Validates that one date is logically consistent with another. If <code>END_DATE</code> is earlier than <code>START_DATE</code>, an inline error appears.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p7_date_comparison"</span>, <span class="key">"priority"</span>: <span class="num">60</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [
     { <span class="key">"field"</span>: <span class="str">"END_DATE"</span>, <span class="key">"operator"</span>: <span class="str">"isNotEmpty"</span> },
@@ -1847,71 +1014,466 @@
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"setError"</span>, <span class="key">"target"</span>: [<span class="str">"END_DATE"</span>], <span class="key">"value"</span>: <span class="str">"End date must be after start date."</span> }],
   <span class="key">"else"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearError"</span>, <span class="key">"target"</span>: [<span class="str">"END_DATE"</span>] }]
 }`
-      },
-      {
-        title: "8 · Reset on change (H)",
-        explanation: "Fires on any change to a field (using the <code>\"changed\"</code> operator). Clears dependent fields so stale values from a previous selection never carry over.",
-        code: `{
+    },
+    {
+      title: "8 · Reset on change (H)",
+      explanation: "Fires on any change to a field (using the <code>\"changed\"</code> operator). Clears dependent fields so stale values never carry over.",
+      code: `{
   <span class="key">"id"</span>: <span class="str">"p8_reset_on_change"</span>, <span class="key">"priority"</span>: <span class="num">110</span>,
   <span class="key">"if"</span>: { <span class="key">"all"</span>: [{ <span class="key">"field"</span>: <span class="str">"RCF_ACTION"</span>, <span class="key">"operator"</span>: <span class="str">"changed"</span> }] },
   <span class="key">"then"</span>: [{ <span class="key">"type"</span>: <span class="str">"clearValue"</span>, <span class="key">"target"</span>: [<span class="str">"RCF_DOMAIN_NAME"</span>, <span class="str">"RCF_ADMIN_NAME"</span>, <span class="str">"RCF_ADMIN_PASSWORD"</span>] }]
 }`
-      }
-    ];
-
-    function renderPattern(index) {
-      const p = patterns[index];
-      const pid = 'pat-pre-' + index;
-      const cid = 'pat-copy-' + index;
-      document.getElementById('pattern-blocks').innerHTML = `
-    <p style="font-size:14px;color:var(--text-2);line-height:1.65;margin-bottom:18px;padding:14px 18px;background:var(--bg-raised);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r-md);">${p.explanation}</p>
-    <div class="code-wrap">
-      <button class="copy-btn" id="${cid}" onclick="copyBlock('${pid}','${cid}')">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>
-        Copy
-      </button>
-      <pre id="${pid}">${p.code}</pre>
-    </div>`;
     }
+  ];
 
-    function showPattern(index, btn) {
-      document.querySelectorAll('.pat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderPattern(index);
-    }
+  function renderPattern(index) {
+    const p = patterns[index];
+    const pid = 'pat-pre-' + index;
+    const cid = 'pat-copy-' + index;
+    document.getElementById('pattern-blocks').innerHTML = `
+      <p style="font-size:14px;color:var(--text-2);line-height:1.65;margin-bottom:18px;padding:14px 18px;background:var(--bg-raised);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r-md);">${p.explanation}</p>
+      <div class="code-wrap">
+        <button class="copy-btn" id="${cid}" onclick="copyBlock('${pid}','${cid}')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg>Copy
+        </button>
+        <pre id="${pid}">${p.code}</pre>
+      </div>`;
+  }
 
-    function show(tabName, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      btn.classList.add('active');
-    }
+  function showPattern(index, btn) {
+    document.querySelectorAll('.pat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPattern(index);
+  }
 
-    function copyBlock(preId, btnId) {
-      const pre = document.getElementById(preId);
-      const btn = document.getElementById(btnId);
-      const text = pre.innerText.replace(/^Copy\n/, '').trim();
-      navigator.clipboard.writeText(text).then(() => {
-        btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2 9 6 13 14 4"/></svg> Copied`;
-        btn.classList.add('done');
-        setTimeout(() => {
-          btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg> Copy`;
-          btn.classList.remove('done');
-        }, 1800);
-      });
-    }
+  function show(tabName, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btn.classList.add('active');
+  }
 
-    // Build pattern nav buttons
-    const nav = document.getElementById('pat-nav');
-    patterns.forEach((p, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'pat-btn' + (i === 0 ? ' active' : '');
-      btn.textContent = p.title;
-      btn.onclick = () => showPattern(i, btn);
-      nav.appendChild(btn);
+  function copyBlock(preId, btnId) {
+    const pre = document.getElementById(preId);
+    const btn = document.getElementById(btnId);
+    const text = pre.innerText.replace(/^Copy\n/, '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2 9 6 13 14 4"/></svg> Copied`;
+      btn.classList.add('done');
+      setTimeout(() => {
+        btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h8"/></svg> Copy`;
+        btn.classList.remove('done');
+      }, 1800);
     });
-    renderPattern(0);
-  </script>
-</body>
+  }
 
+  // Build pattern nav
+  const nav = document.getElementById('pat-nav');
+  patterns.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'pat-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = p.title;
+    btn.onclick = () => showPattern(i, btn);
+    nav.appendChild(btn);
+  });
+  renderPattern(0);
+
+
+  /* ─────────────────────────────────────────────────────
+     RULE ENGINE MODAL: open / close
+  ───────────────────────────────────────────────────── */
+  function openRuleEngine() {
+    document.getElementById('re-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeRuleEngine() {
+    document.getElementById('re-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('re-overlay')) closeRuleEngine();
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeRuleEngine();
+  });
+
+
+  /* ─────────────────────────────────────────────────────
+     RULE ENGINE: core engine state
+  ───────────────────────────────────────────────────── */
+  let reSchema = null;
+  let reFieldState = {};
+  let rePrevValues = {};
+  let reLogLines = [];
+  let reApplyTimer;
+
+  function reInitState(fields) {
+    reFieldState = {}; rePrevValues = {};
+    fields.forEach(f => {
+      reFieldState[f.id] = {
+        value: f.value !== undefined ? f.value : '',
+        visible: f.isvisible !== false,
+        enabled: f.isenabled !== false,
+        required: f.isrequired === true,
+        options: f.list ? [...f.list] : [],
+        errors: []
+      };
+      rePrevValues[f.id] = reFieldState[f.id].value;
+    });
+  }
+
+  function reEvalCondition(cond) {
+    if (cond.all) return cond.all.every(c => reEvalCondition(c));
+    if (cond.any) return cond.any.some(c => reEvalCondition(c));
+    const { field, operator, value } = cond;
+    const fs = reFieldState[field];
+    if (!fs) return false;
+    const fv = fs.value;
+    switch (operator) {
+      case 'equals':            return fv === value || String(fv) === String(value);
+      case 'notEquals':         return fv !== value && String(fv) !== String(value);
+      case 'isEmpty':           return fv === '' || fv === null || fv === undefined || fv === false;
+      case 'isNotEmpty':        return fv !== '' && fv !== null && fv !== undefined && fv !== false;
+      case 'in':                return Array.isArray(value) && value.includes(fv);
+      case 'notIn':             return Array.isArray(value) && !value.includes(fv);
+      case 'greaterThan':       return Number(fv) > Number(value);
+      case 'lessThan':          return Number(fv) < Number(value);
+      case 'isTrue':            return fv === true;
+      case 'isFalse':           return fv === false;
+      case 'changed':           return rePrevValues[field] !== fv;
+      case 'contains':          return String(fv).includes(String(value));
+      case 'startsWith':        return String(fv).startsWith(String(value));
+      case 'endsWith':          return String(fv).endsWith(String(value));
+      case 'lessThanField':     return Number(fv) < Number(reFieldState[value]?.value);
+      case 'greaterThanField':  return Number(fv) > Number(reFieldState[value]?.value);
+      default: return false;
+    }
+  }
+
+  function reExecActions(actions) {
+    if (!actions) return;
+    actions.forEach(action => {
+      (action.target || []).forEach(tid => {
+        if (!reFieldState[tid]) return;
+        switch (action.type) {
+          case 'setVisibility': reFieldState[tid].visible  = action.value; break;
+          case 'setEnabled':    reFieldState[tid].enabled  = action.value; break;
+          case 'setRequired':   reFieldState[tid].required = action.value; break;
+          case 'setValue':      reFieldState[tid].value    = action.value; break;
+          case 'clearValue':    reFieldState[tid].value    = reGetDefault(tid); break;
+          case 'setOptions':    reFieldState[tid].options  = [...action.value]; break;
+          case 'setError':      reFieldState[tid].errors   = [action.value]; break;
+          case 'clearError':    reFieldState[tid].errors   = []; break;
+        }
+      });
+    });
+  }
+
+  function reGetDefault(id) {
+    const f = reSchema.fields.find(f => f.id === id);
+    if (!f) return '';
+    if (f.controltype === 'toggle' || f.controltype === 'checkbox') return false;
+    return '';
+  }
+
+  function reGetRules() {
+    if (reSchema.dependencyRules && reSchema.dependencyRules.length)
+      return reSchema.dependencyRules.slice().sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    if (reSchema.rules && reSchema.rules.length) return reSchema.rules;
+    return [];
+  }
+
+  function reEvaluateRules() {
+    const rules = reGetRules();
+    if (!rules.length) return;
+    const fired = [];
+    rules.forEach(rule => {
+      const cond = rule.if || rule.when || null;
+      if (!cond) return;
+      const met = reEvalCondition(cond);
+      if (met) { reExecActions(rule.then); fired.push({ id: rule.id, branch: 'then' }); }
+      else if (rule.else && rule.else.length) { reExecActions(rule.else); fired.push({ id: rule.id, branch: 'else' }); }
+    });
+    Object.keys(reFieldState).forEach(id => { rePrevValues[id] = reFieldState[id].value; });
+    if (fired.length) {
+      const line = fired.map(f =>
+        `<span class="re-log-rule">${f.id}</span> → <span class="${f.branch === 'else' ? 're-log-else' : 're-log-action'}">${f.branch}</span>`
+      ).join(' &nbsp;|&nbsp; ');
+      reLogLines.unshift(`<div class="re-log-entry">${line}</div>`);
+      if (reLogLines.length > 20) reLogLines.pop();
+      document.getElementById('re-rules-log-body').innerHTML = reLogLines.join('');
+    }
+    reSyncDOM();
+  }
+
+  function reSyncDOM() {
+    Object.keys(reFieldState).forEach(id => {
+      const fs = reFieldState[id];
+      const wrap = document.getElementById(`re-wrap-${id}`);
+      if (!wrap) return;
+      wrap.classList.toggle('hidden', !fs.visible);
+      const ctrl = document.getElementById(`re-ctrl-${id}`);
+      if (ctrl) {
+        ctrl.disabled = !fs.enabled;
+        if (ctrl.tagName === 'SELECT') {
+          const cur = fs.options.map(o => o);
+          const ex  = Array.from(ctrl.options).map(o => o.value).filter(v => v !== '');
+          if (JSON.stringify(cur) !== JSON.stringify(ex)) {
+            ctrl.innerHTML = '';
+            const ph = document.createElement('option'); ph.value = ''; ph.textContent = '— select —';
+            ctrl.appendChild(ph);
+            cur.forEach(opt => {
+              const el = document.createElement('option');
+              el.value = opt; el.textContent = opt;
+              if (String(fs.value) === String(opt)) el.selected = true;
+              ctrl.appendChild(el);
+            });
+          }
+          if (ctrl.value !== String(fs.value)) ctrl.value = String(fs.value);
+        } else if (ctrl.type === 'checkbox') {
+          ctrl.checked = !!fs.value;
+        } else {
+          if (ctrl.value !== String(fs.value)) ctrl.value = fs.value === false ? '' : String(fs.value);
+        }
+      }
+      const togInput = wrap.querySelector('input[type="checkbox"].re-toggle-input');
+      if (togInput) { togInput.checked = !!fs.value; togInput.disabled = !fs.enabled; }
+      const reqStar = wrap.querySelector('.req');
+      if (reqStar) reqStar.style.display = fs.required ? '' : 'none';
+      const errEl = document.getElementById(`re-err-${id}`);
+      if (errEl) {
+        if (fs.errors && fs.errors.length) {
+          errEl.textContent = fs.errors[0]; errEl.classList.add('visible');
+          if (ctrl) ctrl.classList.add('has-error');
+        } else {
+          errEl.textContent = ''; errEl.classList.remove('visible');
+          if (ctrl) ctrl.classList.remove('has-error');
+        }
+      }
+    });
+  }
+
+  function reRenderForm() {
+    const container = document.getElementById('re-form-container');
+    container.innerHTML = '';
+
+    const title = document.createElement('div');
+    title.className = 're-form-title';
+    title.textContent = (reSchema.properties && reSchema.properties.title) || 'Dynamic Form';
+    container.appendChild(title);
+
+    const sub = document.createElement('div');
+    sub.className = 're-form-subtitle';
+    const rc = (reSchema.dependencyRules || reSchema.rules || []).length;
+    sub.textContent = `${reSchema.fields.length} fields · ${rc} dependency rules`;
+    container.appendChild(sub);
+
+    reSchema.fields.forEach(field => container.appendChild(reBuildField(field)));
+
+    const btn = document.createElement('button');
+    btn.className = 're-submit-btn';
+    btn.textContent = 'Submit Form';
+    btn.onclick = reHandleSubmit;
+    container.appendChild(btn);
+
+    const msg = document.createElement('div');
+    msg.id = 're-success-msg'; msg.className = 're-success-msg';
+    msg.textContent = '✓ Form submitted successfully!';
+    container.appendChild(msg);
+  }
+
+  function reBuildField(field) {
+    const fs = reFieldState[field.id];
+    const wrap = document.createElement('div');
+    wrap.className = 're-form-group' + (fs.visible ? '' : ' hidden');
+    wrap.id = `re-wrap-${field.id}`;
+
+    if (field.controltype !== 'toggle' && field.controltype !== 'checkbox') {
+      const lbl = document.createElement('label');
+      lbl.className = 're-label';
+      lbl.setAttribute('for', `re-ctrl-${field.id}`);
+      lbl.innerHTML = `${field.label}`;
+      const req = document.createElement('span');
+      req.className = 'req'; req.textContent = ' *';
+      req.style.display = fs.required ? '' : 'none';
+      lbl.appendChild(req);
+      if (field.infotext) {
+        const tip = document.createElement('span');
+        tip.className = 'info-tip'; tip.title = field.infotext; tip.textContent = 'ⓘ info';
+        lbl.appendChild(tip);
+      }
+      wrap.appendChild(lbl);
+    }
+
+    let ctrl;
+    switch (field.controltype) {
+      case 'text': case 'password': case 'email': case 'number':
+        ctrl = document.createElement('input');
+        ctrl.type = field.controltype; ctrl.id = `re-ctrl-${field.id}`;
+        ctrl.value = fs.value || ''; ctrl.placeholder = field.placeholdermask || '';
+        ctrl.disabled = !fs.enabled;
+        ctrl.addEventListener('input', () => reOnFieldChange(field.id, ctrl.value));
+        wrap.appendChild(ctrl);
+        break;
+
+      case 'dropdown':
+        ctrl = document.createElement('select');
+        ctrl.id = `re-ctrl-${field.id}`; ctrl.disabled = !fs.enabled;
+        const ph = document.createElement('option'); ph.value = ''; ph.textContent = '— select —';
+        ctrl.appendChild(ph);
+        fs.options.forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt; o.textContent = opt;
+          if (String(fs.value) === String(opt)) o.selected = true;
+          ctrl.appendChild(o);
+        });
+        ctrl.addEventListener('change', () => reOnFieldChange(field.id, ctrl.value));
+        wrap.appendChild(ctrl);
+        break;
+
+      case 'toggle': {
+        const tWrap = document.createElement('div'); tWrap.className = 're-toggle-wrap';
+        const tog = document.createElement('label'); tog.className = 're-toggle';
+        const inp = document.createElement('input'); inp.type = 'checkbox'; inp.className = 're-toggle-input';
+        inp.checked = !!fs.value; inp.disabled = !fs.enabled;
+        inp.addEventListener('change', () => reOnFieldChange(field.id, inp.checked));
+        const track = document.createElement('span'); track.className = 're-toggle-track';
+        tog.appendChild(inp); tog.appendChild(track); tWrap.appendChild(tog);
+        const tlbl = document.createElement('span'); tlbl.className = 're-toggle-label'; tlbl.textContent = field.label;
+        tWrap.appendChild(tlbl); wrap.appendChild(tWrap);
+        break;
+      }
+
+      case 'checkbox': {
+        const cWrap = document.createElement('label'); cWrap.className = 're-checkbox-wrap';
+        ctrl = document.createElement('input'); ctrl.type = 'checkbox'; ctrl.id = `re-ctrl-${field.id}`;
+        ctrl.checked = !!fs.value; ctrl.disabled = !fs.enabled;
+        ctrl.addEventListener('change', () => reOnFieldChange(field.id, ctrl.checked));
+        const span = document.createElement('span'); span.textContent = field.label;
+        cWrap.appendChild(ctrl); cWrap.appendChild(span); wrap.appendChild(cWrap);
+        break;
+      }
+
+      case 'radio': {
+        const lbl = document.createElement('label'); lbl.className = 're-label'; lbl.textContent = field.label;
+        const req = document.createElement('span'); req.className = 'req'; req.textContent = ' *';
+        req.style.display = fs.required ? '' : 'none'; lbl.appendChild(req); wrap.appendChild(lbl);
+        const rGroup = document.createElement('div'); rGroup.className = 're-radio-group'; rGroup.id = `re-ctrl-${field.id}`;
+        (fs.options).forEach(opt => {
+          const item = document.createElement('label');
+          item.className = 're-radio-item' + (String(fs.value) === String(opt) ? ' selected' : '');
+          const rinp = document.createElement('input'); rinp.type = 'radio'; rinp.name = field.id; rinp.value = opt;
+          rinp.checked = String(fs.value) === String(opt);
+          rinp.addEventListener('change', () => {
+            rGroup.querySelectorAll('.re-radio-item').forEach(el => el.classList.remove('selected'));
+            item.classList.add('selected'); reOnFieldChange(field.id, opt);
+          });
+          const span = document.createElement('span'); span.textContent = opt;
+          item.appendChild(rinp); item.appendChild(span); rGroup.appendChild(item);
+        });
+        wrap.appendChild(rGroup);
+        break;
+      }
+
+      case 'textarea': {
+        ctrl = document.createElement('textarea');
+        ctrl.id = `re-ctrl-${field.id}`; ctrl.value = fs.value || '';
+        ctrl.placeholder = field.placeholdermask || ''; ctrl.rows = 4; ctrl.disabled = !fs.enabled;
+        ctrl.addEventListener('input', () => reOnFieldChange(field.id, ctrl.value));
+        wrap.appendChild(ctrl);
+        break;
+      }
+    }
+
+    const errEl = document.createElement('div');
+    errEl.className = 're-field-error'; errEl.id = `re-err-${field.id}`;
+    wrap.appendChild(errEl);
+    return wrap;
+  }
+
+  function reOnFieldChange(fieldId, newValue) {
+    rePrevValues[fieldId] = reFieldState[fieldId].value;
+    reFieldState[fieldId].value = newValue;
+    reEvaluateRules();
+  }
+
+  function reHandleSubmit() {
+    let valid = true;
+    reSchema.fields.forEach(f => {
+      const fs = reFieldState[f.id];
+      if (!fs.visible) return;
+      const errEl = document.getElementById(`re-err-${f.id}`);
+      const ctrl  = document.getElementById(`re-ctrl-${f.id}`);
+      if (fs.required && (fs.value === '' || fs.value === null || fs.value === undefined || fs.value === false)) {
+        const msg = f.emptyerrormsg || `${f.label} is required.`;
+        if (errEl) { errEl.textContent = msg; errEl.classList.add('visible'); }
+        if (ctrl)  ctrl.classList.add('has-error');
+        valid = false;
+      } else {
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('visible'); }
+        if (ctrl)  ctrl.classList.remove('has-error');
+      }
+    });
+    const msg = document.getElementById('re-success-msg');
+    if (valid && msg) { msg.classList.add('visible'); setTimeout(() => msg.classList.remove('visible'), 3000); }
+  }
+
+  function reOnEditorInput() {
+    clearTimeout(reApplyTimer);
+    reApplyTimer = setTimeout(reApplyJSON, 1200);
+  }
+
+  function reApplyJSON() {
+    const raw = document.getElementById('re-json-editor').value;
+    const errBar = document.getElementById('re-error-bar');
+    try {
+      reSchema = JSON.parse(raw);
+      errBar.classList.remove('visible');
+      reInitState(reSchema.fields);
+      reRenderForm();
+      reLogLines = [];
+      document.getElementById('re-rules-log-body').innerHTML =
+        '<div class="re-log-entry" style="color:#22d3a0">✓ Schema applied — interact with fields to see rules fire</div>';
+      reEvaluateRules();
+    } catch (e) {
+      errBar.textContent = '✗ JSON Error: ' + e.message;
+      errBar.classList.add('visible');
+    }
+  }
+
+  // Pre-load Registry Manager JSON in Rule Engine
+  const RE_DEFAULT_JSON = {
+    "properties": { "id": "RC_REGISTRY_MANAGER", "title": "Registry Manager", "commandtype": "PowerShell" },
+    "fields": [
+      { "id": "RCF_ACTION", "label": "Action", "infotext": "Select the registry operation to perform.", "controltype": "dropdown", "list": ["Create Key", "Delete Key", "Write Value", "Delete Value"], "value": "Create Key", "isrequired": true, "isvisible": true, "emptyerrormsg": "Action is required." },
+      { "id": "RCF_HIVE", "label": "Registry Hive", "infotext": "Select the root registry hive.", "controltype": "dropdown", "list": ["HKEY_LOCAL_MACHINE", "HKEY_CURRENT_USER"], "value": "HKEY_LOCAL_MACHINE", "isrequired": true, "isvisible": true, "emptyerrormsg": "Registry hive is required." },
+      { "id": "RCF_KEY_PATH", "label": "Registry Key Path", "infotext": "Path relative to the selected hive.", "placeholdermask": "e.g. SOFTWARE\\MyCompany\\MyApp", "controltype": "text", "value": "", "isrequired": true, "isvisible": true, "emptyerrormsg": "Registry key path is required." },
+      { "id": "RCF_OVERWRITE_KEY", "label": "Overwrite Key If Exists", "infotext": "Applicable for 'Create Key' action only.", "controltype": "checkbox", "value": false, "isvisible": false },
+      { "id": "RCF_VALUE_NAME", "label": "Value Name", "infotext": "Required for Write Value and Delete Value actions.", "placeholdermask": "e.g. AppMode", "controltype": "text", "value": "", "isvisible": false, "emptyerrormsg": "Value name is required for this action." },
+      { "id": "RCF_VALUE_TYPE", "label": "Value Type", "controltype": "dropdown", "list": ["String", "DWord", "QWord", "ExpandString", "MultiString", "Binary"], "value": "", "isvisible": false, "emptyerrormsg": "Value type is required for Write Value." },
+      { "id": "RCF_VALUE_DATA", "label": "Value Data", "placeholdermask": "e.g. 1", "controltype": "text", "value": "", "isvisible": false, "emptyerrormsg": "Value data is required for Write Value." },
+      { "id": "RCF_OVERWRITE_VALUE", "label": "Overwrite Value If Exists", "controltype": "checkbox", "value": false, "isvisible": false },
+      { "id": "RCF_CREATE_KEY_IF_ABSENT", "label": "Create Key If Not Present", "controltype": "checkbox", "value": false, "isvisible": false },
+      { "id": "RCF_EXECUTION_CONTEXT", "label": "Execution Context", "infotext": "Select which user context to run the command under.", "controltype": "dropdown", "list": ["All Users", "Standard Users", "Administrators", "Specific User"], "value": "", "isrequired": true, "isvisible": false, "emptyerrormsg": "Execution context is required." },
+      { "id": "RCF_USERNAME", "label": "Username", "infotext": "Target username. Required only when Execution Context is 'Specific User'.", "placeholdermask": "e.g. DOMAIN\\john.doe", "controltype": "text", "value": "", "isvisible": false, "emptyerrormsg": "Username is required for Specific User context." }
+    ],
+    "dependencyRules": [
+      { "id": "dr_reset_on_action_change", "priority": 200, "description": "Clear all action-dependent fields whenever Action changes", "if": { "all": [{ "field": "RCF_ACTION", "operator": "changed" }] }, "then": [{ "type": "clearValue", "target": ["RCF_OVERWRITE_KEY", "RCF_VALUE_NAME", "RCF_VALUE_TYPE", "RCF_VALUE_DATA", "RCF_OVERWRITE_VALUE", "RCF_CREATE_KEY_IF_ABSENT"] }] },
+      { "id": "dr_create_key_fields", "priority": 150, "if": { "all": [{ "field": "RCF_ACTION", "operator": "equals", "value": "Create Key" }] }, "then": [{ "type": "setVisibility", "target": ["RCF_OVERWRITE_KEY"], "value": true }], "else": [{ "type": "setVisibility", "target": ["RCF_OVERWRITE_KEY"], "value": false }] },
+      { "id": "dr_write_value_fields", "priority": 130, "if": { "all": [{ "field": "RCF_ACTION", "operator": "equals", "value": "Write Value" }] }, "then": [{ "type": "setVisibility", "target": ["RCF_VALUE_NAME", "RCF_VALUE_TYPE", "RCF_VALUE_DATA", "RCF_OVERWRITE_VALUE", "RCF_CREATE_KEY_IF_ABSENT"], "value": true }, { "type": "setRequired", "target": ["RCF_VALUE_NAME", "RCF_VALUE_TYPE", "RCF_VALUE_DATA"], "value": true }], "else": [{ "type": "setVisibility", "target": ["RCF_VALUE_TYPE", "RCF_VALUE_DATA", "RCF_OVERWRITE_VALUE", "RCF_CREATE_KEY_IF_ABSENT"], "value": false }] },
+      { "id": "dr_delete_value_fields", "priority": 120, "if": { "all": [{ "field": "RCF_ACTION", "operator": "equals", "value": "Delete Value" }] }, "then": [{ "type": "setVisibility", "target": ["RCF_VALUE_NAME"], "value": true }, { "type": "setRequired", "target": ["RCF_VALUE_NAME"], "value": true }], "else": [{ "type": "setVisibility", "target": ["RCF_VALUE_NAME"], "value": false }] },
+      { "id": "dr_hive_execution_context", "priority": 110, "if": { "all": [{ "field": "RCF_HIVE", "operator": "equals", "value": "HKEY_LOCAL_MACHINE" }] }, "then": [{ "type": "setVisibility", "target": ["RCF_EXECUTION_CONTEXT", "RCF_USERNAME"], "value": false }, { "type": "setRequired", "target": ["RCF_EXECUTION_CONTEXT"], "value": false }, { "type": "clearValue", "target": ["RCF_EXECUTION_CONTEXT", "RCF_USERNAME"] }], "else": [{ "type": "setVisibility", "target": ["RCF_EXECUTION_CONTEXT"], "value": true }, { "type": "setRequired", "target": ["RCF_EXECUTION_CONTEXT"], "value": true }] },
+      { "id": "dr_specific_user_username", "priority": 100, "if": { "all": [{ "field": "RCF_EXECUTION_CONTEXT", "operator": "equals", "value": "Specific User" }] }, "then": [{ "type": "setVisibility", "target": ["RCF_USERNAME"], "value": true }, { "type": "setRequired", "target": ["RCF_USERNAME"], "value": true }], "else": [{ "type": "setVisibility", "target": ["RCF_USERNAME"], "value": false }] }
+    ]
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('re-json-editor').value = JSON.stringify(RE_DEFAULT_JSON, null, 2);
+  });
+</script>
+</body>
 </html>
